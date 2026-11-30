@@ -1,6 +1,6 @@
 # INFO 7375 Computational Skepticism for AI: exam cheat sheet
 
-**Status: DRAFT v0.2, 2026-11-30, for TA review.** Written by Claude from the jargon glossary, the question bank, the course's exam term list and Professor Bear's exam notes of 2026-11-16, 2026-11-19 and 2026-11-30. **The instructor has not signed it off.** Version 0.2 brings the sheet in line with the exam scope: it adds the five supervisory capacities, observability, and Chapters 8, 9, 11 and 12, and it marks what is not on the exam. Definitions come from the glossary and the term list; the few lines that add general knowledge are marked *(not checked)*.
+**Status: DRAFT v0.3, 2026-11-30, for TA review.** Written by Claude from the jargon glossary, the question bank, the course's exam term list and Professor Bear's exam notes of 2026-11-16, 2026-11-19 and 2026-11-30. **The instructor has not signed it off.** Version 0.2 brings the sheet in line with the exam scope: it adds the five supervisory capacities, observability, and Chapters 8, 9, 11 and 12, and it marks what is not on the exam. Version 0.3 takes out four more items Professor Bear moved to the glossary on 2026-11-30: FWER versus FDR, ECE versus MCE, aggregate versus subgroup calibration, and MCAR / MAR / MNAR. Definitions come from the glossary and the term list; the few lines that add general knowledge are marked *(not checked)*.
 
 Full term list: [GLOSSARY-jargon-midterm.md](GLOSSARY-jargon-midterm.md). Practice: [practice-exams](practice-exams) and the [question bank](question-bank/INDEX.md). In the course repository: the [exam term list](https://github.com/nikbearbrown/info-7375-computational-skepticism-for-ai/blob/main/docs/Exam%20terms%20-%20compact%20list.md), the [case checklist](https://github.com/nikbearbrown/info-7375-computational-skepticism-for-ai/blob/main/glossary/CASE-CHECKLIST.md) and the [course glossary](https://github.com/nikbearbrown/info-7375-computational-skepticism-for-ai/blob/main/glossary/GLOSSARY.md).
 
@@ -19,14 +19,14 @@ Full term list: [GLOSSARY-jargon-midterm.md](GLOSSARY-jargon-midterm.md). Practi
 | Area | On the exam | Not on the exam |
 |---|---|---|
 | The opening agent chapters | What observability is | |
-| 1 to 3: toolkit, probability, data validation | All three chapters. Why exploratory data analysis matters (multiple-answer only) | A case about exploratory data analysis |
+| 1 to 3: toolkit, probability, data validation | All three chapters, except the items at right. Why exploratory data analysis matters (multiple-answer only) | A case about exploratory data analysis. FWER versus FDR; the missingness types MCAR, MAR and MNAR (in the glossary to study) |
 | 4: Robustness | What robustness, an adversarial example and a perturbation are; prompt injection; natural adversarial examples | The other attack classes (gradient-based or white-box, query-based or black-box, transfer, patch). For later, to be confirmed: FGSM, PGD, adversarial training, randomized smoothing, certificates |
 | 5: Explainability | What explainability, interpretability and transparency mean | How LIME, SHAP and the other attribution methods work |
 | 6: Bias | The ten ways in; where bias lives; Pearl's ladder, rungs 1 and 2 | Cohen's kappa; causal graphs (both stay in the glossary to study) |
 | 7: Fairness | The fairness criteria; the impossibility theorem | |
 | 8 and 9: agents, delegation | Agent failure modes; the five supervisory capacities; who checks what | |
 | 10: Visualization | | The whole chapter |
-| 11: Uncertainty | What uncertainty is; calibration and its numbers | The reliability diagram (a chart); the verb taxonomy and the rest of the communicating half |
+| 11: Uncertainty | What uncertainty is; calibration, overconfidence, the Brier score, temperature scaling, conformal prediction | ECE versus MCE; aggregate versus subgroup calibration (in the glossary to study). The reliability diagram (a chart); the verb taxonomy and the rest of the communicating half |
 | 12: Accountability | One point: the AI is not accountable, you are | The rest of the chapter |
 | 13: Limits of AI | | The whole chapter (to be confirmed in class) |
 
@@ -99,11 +99,9 @@ The chapter-by-chapter checks are in the [case checklist](https://github.com/nik
 | Chebyshev | at most 1/k^2 of values lie more than k SD from the mean, any distribution |
 | IQR rule | outlier if beyond 1.5 IQR past the first or third quartile |
 | Rule of three | zero events in n trials: approximate 95% upper bound is 3/n |
-| Bonferroni | divide the significance level by the number of tests (controls family-wise error) |
+| Bonferroni | divide the significance level by the number of tests |
 | Power | 1 - Type II error rate |
 | Brier score | mean squared gap between predicted probability and the 0/1 outcome; lower is better |
-| Expected Calibration Error (ECE) | sort predictions into confidence bins; average, weighted by bin size, the gap between confidence and accuracy. Report the bin count |
-| Maximum Calibration Error (MCE) | the largest bin gap, not the average |
 | Temperature scaling | divide the model's raw scores by one learned number T, fit on a held-out calibration set |
 | Four-fifths rule | selection-rate ratio below 0.8 is evidence of adverse impact |
 | AUC | chance a random positive scores above a random negative |
@@ -121,16 +119,12 @@ The chapter-by-chapter checks are in the [case checklist](https://github.com/nik
 | Statistical vs practical significance | unlikely under the null / large enough to matter |
 | Confidence interval vs credible interval | procedure covers the truth in 95% of repeats / posterior probability of the parameter |
 | Prediction interval vs confidence interval | one future value (wider) / the mean |
-| FWER vs FDR | at least one false positive / share of rejections that are false |
 | Exploratory vs confirmatory | generates hypotheses / tests one stated in advance |
 | Accuracy vs calibration vs discrimination | share correct / stated probability matches frequency / ranks positives above negatives |
 | Overconfident vs underconfident | stated confidence above / below actual correctness |
-| ECE vs MCE | average gap across bins / the worst bin |
-| Aggregate vs subgroup calibration | one number for everyone / the same check for each named group, where the aggregate can hide a failure |
 | Validity vs correctness | satisfies the rules / is true |
 | Provenance vs lineage | where data came from and who handled it / the transformations applied since |
 | Schema check vs semantic check | names and types / values make sense |
-| MCAR / MAR / MNAR | missingness unrelated to anything / depends on observed variables / depends on the missing value |
 | Sample vs population | the records you have / the whole group the model will be used on |
 | Selection bias vs measurement bias | how cases entered / how values were recorded |
 | Biased vs unbiased estimator | lands off the true value on average, always to the same side / lands on it on average, though any one estimate may miss |
@@ -186,7 +180,7 @@ The chapter-by-chapter checks are in the [case checklist](https://github.com/nik
 
 **1. The skeptic's toolkit.** The five supervisory capacities (above). Falsifier, scope, assumption, rival hypotheses, underdetermination. Cherry-picking, moving the goalposts, circular reporting. Held-out data: validation tunes, test is for the final estimate once. Benchmark contamination. LLM-as-judge shows self-preference bias. Goodhart, gaming a metric and reward hacking. The fluency trap: the smoother the output, the more you trust it and your own judgment of it. Mutation testing checks that tests can fail. Solve-verify asymmetry: checking is cheaper than producing. Human-in-the-loop only helps if approval is real (no rubber-stamping, segregation of duties). Least privilege. Silent failure.
 
-**2. Probability, uncertainty, confidence.** Probability and likelihood; prior, likelihood, posterior (Bayes). Base rate, false positive, specificity, true-positive rate, positive predictive value. Loss is what a wrong answer costs, not how often it happens. Heavy-tailed distributions: the next observation keeps moving the mean. Null, p-value, Type I and II errors, power. No evidence of an effect is not evidence of none (use an equivalence test). Multiple comparisons: Bonferroni and Holm control FWER, Benjamini-Hochberg controls FDR. P-hacking, HARKing, preregistration, winner's curse. Calibration: ECE, Brier score, log loss; a decorative number is a confident-looking number nobody has checked. Proper scoring rules reward honest probabilities. Temperature scaling adjusts the probabilities and leaves the ranking (and so AUC) unchanged *(not checked)*. Detecting distribution shift: the model looks equally confident while the world changes, so watch inputs, outputs and above all real outcomes.
+**2. Probability, uncertainty, confidence.** Probability and likelihood; prior, likelihood, posterior (Bayes). Base rate, false positive, specificity, true-positive rate, positive predictive value. Loss is what a wrong answer costs, not how often it happens. Heavy-tailed distributions: the next observation keeps moving the mean. Null, p-value, Type I and II errors, power. No evidence of an effect is not evidence of none (use an equivalence test). Multiple comparisons: many tests raise the chance of a false positive, and a correction such as Bonferroni makes each test stricter. P-hacking, HARKing, preregistration, winner's curse. Calibration: Brier score, log loss; a decorative number is a confident-looking number nobody has checked. Proper scoring rules reward honest probabilities. Temperature scaling adjusts the probabilities and leaves the ranking (and so AUC) unchanged *(not checked)*. Detecting distribution shift: the model looks equally confident while the world changes, so watch inputs, outputs and above all real outcomes.
 
 **3. Data validation and provenance.** Sample, population, target population, subpopulation; convenience sample vs representative sample. Why exploratory data analysis matters: a person cannot read thousands of rows, people see patterns in pictures, and summary numbers can hide the shape (multiple-answer only; no case). Schema, type, range and cross-field checks; referential integrity and orphans; sentinel values (-999 looks real). Silent drops in joins; anti-join finds what was lost; fan-out multiplies rows. Coverage error and undercoverage; nonresponse bias; selection on the outcome; survivorship; Berkson's paradox; selective labels and reject inference. Label noise (Cohen's kappa: not on the exam). Leakage kinds: target, entity, preprocessing, temporal. Group split and temporal split prevent them.
 
@@ -202,7 +196,7 @@ The chapter-by-chapter checks are in the [case checklist](https://github.com/nik
 
 **9. Delegation and trust.** The work split: the AI does AI things, people do the five capacities. Delegation map: for each pipeline step, who owns it (AI, human or hybrid), what goes in and out, and what must be true before the next step. Handoff condition: the signal that a step finished correctly; it is testable if someone who did not build the pipeline can tell whether it was met. Match verification cost to stakes. Distribution match: does the input look like what the AI was trained on? Point of failure and single point of failure. Do not delegate: problem formulation, plausibility auditing, interpretive judgment under stakes, and sign-off. AI Use Disclosure: what was used, on which step, and how it was verified.
 
-**11. Uncertainty and calibration (half of the chapter).** Calibration: among 1,000 cases where the model says 70%, about 700 turn out positive. Overconfidence: says 90%, right 70% of the time. Brier score, and its parts: the base-rate (uncertainty) component and resolution, how well the model tells cases apart. ECE with its bin count; MCE for the worst bin. Subgroup calibration: check each named group against the overall value. Temperature scaling: a cheap fix fitted on a calibration set; check it on the deployment population, not only that set. Conformal prediction: returns a set of labels built to contain the true one with a chosen probability; the cost is larger sets. What calibration cannot see: a model calibrated on yesterday's data can be confidently wrong after distribution shift, so validate at the real deployment site (external validation). Sensitivity analysis: change the assumptions and see whether the conclusion holds. *Not on the exam:* the reliability diagram, the verb taxonomy, and writing for two readers.
+**11. Uncertainty and calibration (half of the chapter).** Calibration: among 1,000 cases where the model says 70%, about 700 turn out positive. Overconfidence: says 90%, right 70% of the time. Brier score, and its parts: the base-rate (uncertainty) component and resolution, how well the model tells cases apart. Temperature scaling: a cheap fix fitted on a calibration set; check it on the deployment population, not only that set. Conformal prediction: returns a set of labels built to contain the true one with a chosen probability; the cost is larger sets. What calibration cannot see: a model calibrated on yesterday's data can be confidently wrong after distribution shift, so validate at the real deployment site (external validation). Sensitivity analysis: change the assumptions and see whether the conclusion holds. *Not on the exam:* ECE and MCE, aggregate versus subgroup calibration, the reliability diagram, the verb taxonomy, and writing for two readers.
 
 **12. Accountability (one point).** The AI is not accountable; you are. When you sign off you sign your name, and it is as if you did the work, however much the AI did. That is why a human must be in the accountability chain. A sign-off needs substance behind it: the checks you ran.
 
@@ -228,6 +222,7 @@ The chapter-by-chapter checks are in the [case checklist](https://github.com/nik
 - **The communicating half of Chapter 11**, the rest of Chapter 12, and Chapter 13 (Chapter 13 to be confirmed in class).
 - **How specific methods work:** LIME, SHAP and the other attribution methods; the attack classes other than prompt injection and natural adversarial examples.
 - **Cohen's kappa and causal graphs:** in the glossary to look up and study, not on the exam.
+- **Four pairs moved to the glossary** (Professor Bear, 2026-11-30): FWER versus FDR; ECE versus MCE; aggregate versus subgroup calibration; MCAR / MAR / MNAR. Study them after the class; they are not on the exam.
 
 **Open for the instructor.**
 
