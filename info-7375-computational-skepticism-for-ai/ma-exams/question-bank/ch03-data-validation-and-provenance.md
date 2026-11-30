@@ -728,13 +728,13 @@ A team must treat a numeric predictor with 15% blank values before fitting a reg
 
 ## MA-ch03.36
 
-A content-moderation team has each post labeled once by a crowd worker, and a pilot with two independent workers gives only moderate agreement as measured by kappa. Check each statement that is true. Each statement is worth 1 point (5 points total).
+A content-moderation team has each post labeled once by a crowd worker, and a pilot with two independent workers gives only moderate agreement between them. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
 - [ ] A. Adjudication means a third reviewer resolves disagreements between annotators.
 - [ ] B. Hard labels preserve the spread of opinion among annotators.
 - [ ] C. Soft labels represent annotator disagreement as probabilities instead of a single class.
 - [ ] D. Gold-standard items, whose correct labels are known, are used to check annotator quality.
-- [ ] E. A moderate kappa tells which sentence of the guideline is unclear.
+- [ ] E. A moderate agreement score tells which sentence of the guideline is unclear.
 
 **Key:** A=T B=F C=T D=T E=F
 
@@ -744,7 +744,7 @@ A content-moderation team has each post labeled once by a crowd worker, and a pi
 - B: A hard label collapses several opinions into one class and hides the disagreement.
 - C: A soft label is a distribution over classes that keeps the disagreement information.
 - D: Gold items give an independent standard against which annotators are scored.
-- E: Kappa is a summary of agreement and does not locate the source of disagreement.
+- E: An agreement score is a summary and does not locate the source of disagreement.
 
 **Source:** Label quality: adjudication, soft labels and gold items
 

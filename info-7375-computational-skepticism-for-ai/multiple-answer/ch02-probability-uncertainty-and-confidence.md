@@ -312,7 +312,7 @@ Four situations are described to a model-monitoring assistant, each to be named 
 
 A classifier was found calibrated on data from an earlier year, and the user population has since changed in undocumented ways. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. A calibration curve measured earlier remains valid after the population changes, provided the model weights are unchanged.
+- [ ] A. A calibration result measured earlier remains valid after the population changes, provided the model weights are unchanged.
 - [ ] B. Monitoring the distribution of inputs can flag covariate shift without waiting for labels.
 - [ ] C. Unchanged overall accuracy implies unchanged calibration.
 - [ ] D. Monitoring inputs alone is the most direct way to detect calibration decay.

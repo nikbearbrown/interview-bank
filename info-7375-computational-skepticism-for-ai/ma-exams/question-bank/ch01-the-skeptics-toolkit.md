@@ -732,7 +732,7 @@ People relabel a random sample of 50 answers from a model judge. In the sample t
 
 - [ ] A. The share of judge-pass answers that humans also pass is the judge's recall.
 - [ ] B. A judge that passes answers humans fail is lenient, producing false passes.
-- [ ] C. Agreement between two raters corrected for chance agreement is measured by Cohen's kappa.
+- [ ] C. A judge and the humans can agree on most answers simply because both pass most answers.
 - [ ] D. Raw percent agreement already adjusts for chance agreement.
 - [ ] E. The share of answers that humans fail and the judge also fails is the judge's sensitivity, or recall, for failures.
 
@@ -742,11 +742,11 @@ People relabel a random sample of 50 answers from a model judge. In the sample t
 
 - A: That share is the precision of the judge's pass verdicts.
 - B: A false pass is a judge pass where the reference says fail.
-- C: Kappa discounts the agreement expected from chance.
-- D: Raw agreement ignores chance, which is why kappa is used.
+- C: When one verdict dominates, much of the agreement is expected by chance.
+- D: Raw agreement counts chance agreement along with the rest.
 - E: Sensitivity for a target class is the share of true members of that class that are detected.
 
-**Source:** Judge agreement, recall, precision, Cohen's kappa
+**Source:** Judge agreement, recall, precision, chance agreement
 
 ## MA-ch01.35
 

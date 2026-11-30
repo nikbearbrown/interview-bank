@@ -3048,7 +3048,7 @@
       "chapter": 1,
       "group": "chapter",
       "section": null,
-      "source": "Judge agreement, recall, precision, Cohen's kappa",
+      "source": "Judge agreement, recall, precision, chance agreement",
       "stem": "People relabel a random sample of 50 answers from a model judge. In the sample the judge passed 45 answers and the humans passed 38; the judge failed 5 answers, of which 4 the humans also failed. The team wants terms for how well the judge matches the humans. Check each statement that is true.",
       "statements": [
         {
@@ -3065,15 +3065,15 @@
         },
         {
           "label": "C",
-          "text": "Agreement between two raters corrected for chance agreement is measured by Cohen's kappa.",
+          "text": "A judge and the humans can agree on most answers simply because both pass most answers.",
           "correct": true,
-          "explanation": "Kappa discounts the agreement expected from chance."
+          "explanation": "When one verdict dominates, much of the agreement is expected by chance."
         },
         {
           "label": "D",
           "text": "Raw percent agreement already adjusts for chance agreement.",
           "correct": false,
-          "explanation": "Raw agreement ignores chance, which is why kappa is used."
+          "explanation": "Raw agreement counts chance agreement along with the rest."
         },
         {
           "label": "E",
@@ -3851,7 +3851,7 @@
       "statements": [
         {
           "label": "A",
-          "text": "A calibration curve measured earlier remains valid after the population changes, provided the model weights are unchanged.",
+          "text": "A calibration result measured earlier remains valid after the population changes, provided the model weights are unchanged.",
           "correct": false,
           "explanation": "Calibration is a property of a model on a population, so it can go stale when the population shifts."
         },
@@ -6367,7 +6367,7 @@
       "group": "chapter",
       "section": null,
       "source": "Label quality: adjudication, soft labels and gold items",
-      "stem": "A content-moderation team has each post labeled once by a crowd worker, and a pilot with two independent workers gives only moderate agreement as measured by kappa. Check each statement that is true.",
+      "stem": "A content-moderation team has each post labeled once by a crowd worker, and a pilot with two independent workers gives only moderate agreement between them. Check each statement that is true.",
       "statements": [
         {
           "label": "A",
@@ -6395,9 +6395,9 @@
         },
         {
           "label": "E",
-          "text": "A moderate kappa tells which sentence of the guideline is unclear.",
+          "text": "A moderate agreement score tells which sentence of the guideline is unclear.",
           "correct": false,
-          "explanation": "Kappa is a summary of agreement and does not locate the source of disagreement."
+          "explanation": "An agreement score is a summary and does not locate the source of disagreement."
         }
       ]
     },
@@ -7757,9 +7757,9 @@
       "statements": [
         {
           "label": "A",
-          "text": "Adversarial training at a stated budget settles robustness to natural corruption.",
+          "text": "Passing a test against optimizer-chosen small changes settles robustness to natural corruption.",
           "correct": false,
-          "explanation": "Training against one perturbation set leaves other conditions to be tested."
+          "explanation": "A test against one kind of perturbation leaves other conditions to be tested."
         },
         {
           "label": "B",
@@ -7781,9 +7781,9 @@
         },
         {
           "label": "E",
-          "text": "A worst-case perturbation is defined without reference to a threat model.",
+          "text": "A worst-case perturbation is defined without stating which changes are allowed.",
           "correct": false,
-          "explanation": "The perturbation set and attacker are exactly what the threat model states."
+          "explanation": "The worst case is the worst within a stated set of allowed changes."
         }
       ]
     },
@@ -7859,15 +7859,15 @@
         },
         {
           "label": "D",
-          "text": "Robust overfitting is when held-out robust accuracy peaks and then declines while training robust accuracy keeps rising.",
+          "text": "Clean accuracy is measured on unaltered inputs, and robust accuracy on inputs altered within a stated limit.",
           "correct": true,
-          "explanation": "It is overfitting measured on the robust metric."
+          "explanation": "They are different metrics, measured on different inputs."
         },
         {
           "label": "E",
-          "text": "Robust overfitting means the model is too robust to perturbations of the training data.",
+          "text": "The 3% figure shows that the model learned nothing from its training data.",
           "correct": false,
-          "explanation": "It means robust accuracy generalizes poorly, not that robustness is excessive."
+          "explanation": "It scores 92% on fresh same-source data; the failure is specific to altered inputs."
         }
       ]
     },
@@ -7925,7 +7925,7 @@
       "statements": [
         {
           "label": "A",
-          "text": "A falsifiable claim names the attacker's knowledge and strength, such as white-box or query access and the number of steps.",
+          "text": "A falsifiable claim names what the attacker knows and how hard the attack tried.",
           "correct": true,
           "explanation": "Weak attacks give optimistic numbers."
         },
@@ -9191,15 +9191,15 @@
         },
         {
           "label": "B",
-          "text": "A residual-risk statement is unnecessary when a certificate exists.",
+          "text": "A residual-risk statement is unnecessary when the model passed every test that was run.",
           "correct": false,
-          "explanation": "A certificate covers a stated set only."
+          "explanation": "Passing the tests that were run says nothing about the conditions not tested."
         },
         {
           "label": "C",
-          "text": "Residual risk is another name for gradient masking.",
+          "text": "Residual risk is another name for distribution shift.",
           "correct": false,
-          "explanation": "Gradient masking is an evaluation artefact."
+          "explanation": "Distribution shift is one source of risk; residual risk is whatever the testing left uncovered."
         },
         {
           "label": "D",
@@ -11665,7 +11665,7 @@
           "label": "A",
           "text": "Randomly assigning coffee and comparing heart rates would separate them.",
           "correct": true,
-          "explanation": "An intervention on X removes arrows into X and tests the direct effect."
+          "explanation": "Assigning X at random cuts X off from whatever else influences it, so the comparison tests the direct effect."
         },
         {
           "label": "B",
@@ -11687,9 +11687,9 @@
         },
         {
           "label": "E",
-          "text": "Different causal graphs can imply the same joint distribution of X and Y, so the stories are observationally equivalent.",
+          "text": "Different causal stories can imply the same joint distribution of X and Y, so data on X and Y alone cannot choose between them.",
           "correct": true,
-          "explanation": "Observational equivalence means data on X and Y alone cannot choose between the graphs."
+          "explanation": "The stories are observationally equivalent: each predicts the same association."
         }
       ]
     },
@@ -14981,9 +14981,9 @@
       "statements": [
         {
           "label": "A",
-          "text": "The causal graph tells which paths from A to the prediction are acceptable.",
+          "text": "The causal model tells which routes from A to the prediction are acceptable.",
           "correct": false,
-          "explanation": "The graph shows which paths exist; accepting a path is a value judgment."
+          "explanation": "The model shows which routes exist; accepting a route is a value judgment."
         },
         {
           "label": "B",

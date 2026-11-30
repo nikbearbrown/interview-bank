@@ -466,7 +466,7 @@ A reviewer contrasts group fairness with individual fairness. Check each stateme
 
 In a causal model of a loan decision, a protected attribute A affects an education credential E, which is an input to a predictor. Unobserved background factors U also affect E. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. The causal graph tells which paths from A to the prediction are acceptable.
+- [ ] A. The causal model tells which routes from A to the prediction are acceptable.
 - [ ] B. A predictor whose inputs are variables that are not downstream of A is counterfactually fair in this model.
 - [ ] C. Counterfactual fairness asks whether an individual's prediction would be the same had the attribute taken a different value, with the individual's background factors held fixed.
 - [ ] D. Counterfactual fairness is another name for equalized odds.
@@ -476,7 +476,7 @@ In a causal model of a loan decision, a protected attribute A affects an educati
 
 **Why:**
 
-- A: The graph shows which paths exist; accepting a path is a value judgment.
+- A: The model shows which routes exist; accepting a route is a value judgment.
 - B: Its inputs do not change when A is changed.
 - C: It is an individual-level causal question.
 - D: Equalized odds is about error rates by group, not a causal question.

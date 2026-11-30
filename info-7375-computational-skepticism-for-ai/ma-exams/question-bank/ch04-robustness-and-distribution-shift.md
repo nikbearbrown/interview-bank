@@ -48,21 +48,21 @@ An engineer explains why tiny changes to many pixels can flip the prediction of 
 
 A team compares a classifier's accuracy under blur and fog with its accuracy under optimizer-chosen small changes. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. Adversarial training at a stated budget settles robustness to natural corruption.
+- [ ] A. Passing a test against optimizer-chosen small changes settles robustness to natural corruption.
 - [ ] B. Accuracy under random noise is a reliable estimate of worst-case accuracy at the same size.
 - [ ] C. A worst-case perturbation is chosen by an optimizer to maximise loss inside a stated budget.
 - [ ] D. Natural corruptions such as blur, fog and compression come from the world and are not chosen to maximise loss.
-- [ ] E. A worst-case perturbation is defined without reference to a threat model.
+- [ ] E. A worst-case perturbation is defined without stating which changes are allowed.
 
 **Key:** A=F B=F C=T D=T E=F
 
 **Why:**
 
-- A: Training against one perturbation set leaves other conditions to be tested.
+- A: A test against one kind of perturbation leaves other conditions to be tested.
 - B: Random noise is usually far weaker than a searched perturbation of equal size.
 - C: It is a search, not a random draw.
 - D: They are a different test condition from constructed attacks.
-- E: The perturbation set and attacker are exactly what the threat model states.
+- E: The worst case is the worst within a stated set of allowed changes.
 
 **Source:** Natural versus worst-case perturbation
 
@@ -95,8 +95,8 @@ A classifier reaches 100% on training data, 92% on same-source held-out data and
 - [ ] A. The generalization gap is the drop from training accuracy to held-out accuracy on the same distribution.
 - [ ] B. Weight decay and early stopping close the gap between clean held-out accuracy and attacked accuracy.
 - [ ] C. A small generalization gap implies high accuracy under attack.
-- [ ] D. Robust overfitting is when held-out robust accuracy peaks and then declines while training robust accuracy keeps rising.
-- [ ] E. Robust overfitting means the model is too robust to perturbations of the training data.
+- [ ] D. Clean accuracy is measured on unaltered inputs, and robust accuracy on inputs altered within a stated limit.
+- [ ] E. The 3% figure shows that the model learned nothing from its training data.
 
 **Key:** A=T B=F C=F D=T E=F
 
@@ -105,8 +105,8 @@ A classifier reaches 100% on training data, 92% on same-source held-out data and
 - A: It measures fit to fresh same-distribution data.
 - B: Those fix the generalization gap, a different quantity.
 - C: A model can generalize well and still be non-robust.
-- D: It is overfitting measured on the robust metric.
-- E: It means robust accuracy generalizes poorly, not that robustness is excessive.
+- D: They are different metrics, measured on different inputs.
+- E: It scores 92% on fresh same-source data; the failure is specific to altered inputs.
 
 **Source:** Generalization gap versus robustness
 
@@ -136,7 +136,7 @@ Two classifiers are compared on clean inputs, on attacked inputs at the training
 
 A buyer wants the brochure phrase 'robust, with 94% accuracy' turned into a claim that could be shown false. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. A falsifiable claim names the attacker's knowledge and strength, such as white-box or query access and the number of steps.
+- [ ] A. A falsifiable claim names what the attacker knows and how hard the attack tried.
 - [ ] B. The phrase 'robust to adversarial attacks' is falsifiable without further wording.
 - [ ] C. A falsifiable robustness claim names the allowed perturbation set.
 - [ ] D. Accuracy on a large same-source test set is a measurement of robustness.
@@ -797,8 +797,8 @@ A glossary entry defines a term used in robustness work. Check each statement th
 A report ends with a residual-risk statement. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
 - [ ] A. A residual-risk statement lists perturbation types and shifts that were not tested.
-- [ ] B. A residual-risk statement is unnecessary when a certificate exists.
-- [ ] C. Residual risk is another name for gradient masking.
+- [ ] B. A residual-risk statement is unnecessary when the model passed every test that was run.
+- [ ] C. Residual risk is another name for distribution shift.
 - [ ] D. Residual risk disappears when more attacks are added to the suite.
 - [ ] E. Residual risk is the clean error rate of the model.
 
@@ -807,8 +807,8 @@ A report ends with a residual-risk statement. Check each statement that is true.
 **Why:**
 
 - A: It tells readers what the evidence does not cover.
-- B: A certificate covers a stated set only.
-- C: Gradient masking is an evaluation artefact.
+- B: Passing the tests that were run says nothing about the conditions not tested.
+- C: Distribution shift is one source of risk; residual risk is whatever the testing left uncovered.
 - D: More attacks reduce it but do not remove it.
 - E: It is risk left after the testing done.
 

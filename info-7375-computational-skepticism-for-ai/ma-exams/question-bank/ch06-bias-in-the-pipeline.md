@@ -734,17 +734,17 @@ A dataset records two yes-or-no variables, coffee each day (X) and high resting 
 - [ ] B. The story in which heart rate leads to coffee is reverse causation.
 - [ ] C. Under the confounder story, coffee and heart rate are not associated.
 - [ ] D. The story in which anxiety raises both variables involves a confounder.
-- [ ] E. Different causal graphs can imply the same joint distribution of X and Y, so the stories are observationally equivalent.
+- [ ] E. Different causal stories can imply the same joint distribution of X and Y, so data on X and Y alone cannot choose between them.
 
 **Key:** A=T B=T C=F D=T E=T
 
 **Why:**
 
-- A: An intervention on X removes arrows into X and tests the direct effect.
+- A: Assigning X at random cuts X off from whatever else influences it, so the comparison tests the direct effect.
 - B: Reverse causation means the outcome influences the supposed cause.
 - C: A common cause creates association even when X has no effect on Y.
 - D: A common cause produces association without a direct effect.
-- E: Observational equivalence means data on X and Y alone cannot choose between the graphs.
+- E: The stories are observationally equivalent: each predicts the same association.
 
 **Source:** Reverse causation and confounding
 
