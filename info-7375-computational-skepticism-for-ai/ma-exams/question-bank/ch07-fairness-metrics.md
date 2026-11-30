@@ -154,28 +154,6 @@ A risk score between 0 and 1 is checked separately for each group. Check each st
 
 **Source:** Calibration versus accuracy and discrimination
 
-## MA-ch07.8
-
-A team reports the expected calibration error (ECE) of a probability score. Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. ECE is the weighted average gap between score and observed positive rate across score bins.
-- [ ] B. A low ECE means the true-positive rate is high.
-- [ ] C. A single pooled ECE for both groups is a calibration check by group.
-- [ ] D. ECE can be computed without outcome labels.
-- [ ] E. ECE measures the difference in true-positive rates between two groups.
-
-**Key:** A=T B=F C=F D=F E=F
-
-**Why:**
-
-- A: Each bin's gap is weighted by the share of people in the bin.
-- B: ECE says nothing about the true-positive rate.
-- C: Pooling can hide that one group is more miscalibrated than the other.
-- D: The observed positive rate in each bin needs the true outcomes.
-- E: It measures score-versus-outcome agreement, not a between-group difference in error rates.
-
-**Source:** Expected calibration error
-
 ## MA-ch07.9
 
 In a calibration check, people in group B who were given a score of 0.2 turn out to have a positive-outcome rate of 0.30. Check each statement that is true. Each statement is worth 1 point (5 points total).

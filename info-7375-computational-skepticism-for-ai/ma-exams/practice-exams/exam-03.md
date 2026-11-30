@@ -8,13 +8,13 @@
 
 ---
 
-**1.** A survey records age for each respondent and asks for income, which some respondents leave blank. Which statements use the missingness terms correctly? Check each statement that is true.  *(5 points)*
+**1.** A pipeline validates a merged patient table against a schema: age is an integer from 0 to 120, weight is a number from 20 to 400, and the two date columns are dates. Every row passes. One hospital records weight in kilograms and another in pounds, and the table has no unit column. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Missing not at random (MNAR) means missingness depends on the unobserved value itself, such as higher earners skipping because of income.
-- [ ] B. Whether income is missing not at random can be confirmed from the observed values alone.
-- [ ] C. Higher earners skipping the income question because of their income is missing at random.
-- [ ] D. Missing completely at random (MCAR) means missingness is unrelated to the observed variables and to the unobserved values.
-- [ ] E. Missing at random (MAR) means missingness depends on observed variables, such as older respondents skipping more often, and not on the missing value itself.
+- [ ] A. Passing schema validation shows validity, conformity to declared formats and ranges, not correctness.
+- [ ] B. A discharge date earlier than the admission date passes a date type check yet fails a cross-field rule.
+- [ ] C. A range check from 20 to 400 tests whether the kilogram and pound sources are consistent.
+- [ ] D. Adding a unit column validated against a list of allowed units makes the mismatch visible.
+- [ ] E. Plotting the weight distribution by hospital would show one source shifted by a factor of about 2.2.
 
 **2.** A user prompts an AI: "The model got worse because the data changed." Choose the rewrites that use exact terms. Check each statement that is true.  *(5 points)*
 

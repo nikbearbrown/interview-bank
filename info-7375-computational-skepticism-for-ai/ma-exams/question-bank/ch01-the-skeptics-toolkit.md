@@ -137,7 +137,7 @@ Before an experiment a researcher writes in a dated file: the new prompt will ra
 After a prompt change shows no overall gain, an analyst compares 20 customer segments, finds one with p = 0.03, and says the change works there because that segment uses shorter queries. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
 - [ ] A. The explanation about shorter queries, written after the result, is a prediction.
-- [ ] B. The chance of at least one false positive across a set of tests is the familywise error rate, and it rises with the number of comparisons.
+- [ ] B. The chance of at least one false positive across a set of tests rises with the number of comparisons.
 - [ ] C. A correction for multiple comparisons makes the per-test threshold looser.
 - [ ] D. A p-value of 0.03 means there is a 3% probability that the change has no effect in that segment.
 - [ ] E. Reporting the one significant segment out of 20 comparisons is an example of multiple comparisons, and of p-hacking when the others are not reported.

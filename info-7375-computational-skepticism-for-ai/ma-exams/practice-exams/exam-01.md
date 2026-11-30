@@ -11,7 +11,7 @@
 **1.** A school buys a detector that labels essays "AI-written" and states it is "98% accurate", meaning it flags 98% of AI-written essays and wrongly flags 2% of human-written essays. A teacher asks how likely a flagged essay is to be AI-written. Which statements are correct? Check each statement that is true.  *(5 points)*
 
 - [ ] A. When AI-written essays are rare, the positive predictive value of a flag is higher than when they are common.
-- [ ] B. The vendor's "accuracy" claim reports the false discovery rate of the detector.
+- [ ] B. The vendor's "accuracy" claim reports the share of flags that are wrong.
 - [ ] C. Treating P(flagged | AI-written) as if it were P(AI-written | flagged) is an application of the law of total probability.
 - [ ] D. The vendor's 98% is a sensitivity, P(flagged | AI-written), and it does not answer the teacher's question.
 - [ ] E. The teacher's question asks for the positive predictive value of a flag.
@@ -112,13 +112,13 @@
 - [ ] D. P(billing | escalated) is the same quantity as P(escalated | billing) with the words reordered.
 - [ ] E. P(escalated | billing) is a conditional probability: the chance of escalation within the billing tickets.
 
-**14.** A team tests 20 prompt variants against a baseline, each at significance level 0.05, and none truly differs. Which statements use the terms correctly? Check each statement that is true.  *(5 points)*
+**14.** A study reports an accuracy improvement of 2.0 percentage points, with a frequentist 95% confidence interval of 0.5 to 3.5 points. Which statements use the terms correctly? Check each statement that is true.  *(5 points)*
 
-- [ ] A. The family-wise error rate is the expected share of false findings among the discoveries.
-- [ ] B. The false discovery rate is the expected proportion of false findings among the results declared significant.
-- [ ] C. Testing 20 variants and reporting the best raw p-value is a multiple comparisons (multiplicity) problem.
-- [ ] D. The Benjamini–Hochberg procedure controls the family-wise error rate.
-- [ ] E. The Bonferroni correction divides the significance level by the number of tests.
+- [ ] A. A credible interval is a Bayesian interval that states the probability that the parameter lies in it, given the data and a prior.
+- [ ] B. The interval describes the spread of individual query-level improvements.
+- [ ] C. The statement "there is a 95% probability that the true improvement lies between 0.5 and 3.5" is the standard frequentist reading of a confidence interval.
+- [ ] D. The 95% in a confidence interval describes the long-run coverage of the procedure across repeated samples.
+- [ ] E. A 90% confidence interval from the same data is wider than the 95% interval.
 
 **15.** A column named age holds the value 240 in one row, and a date column holds text such as "next Tuesday". Check each statement that is true.  *(5 points)*
 
@@ -130,7 +130,7 @@
 
 **16.** A risk score is well calibrated across the whole population but its calibration has not been checked for each group. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Expected calibration error summarizes the gap between predicted probability and observed frequency.
+- [ ] A. A score can be well calibrated and still rank people poorly.
 - [ ] B. Overall calibration guarantees calibration within each group.
 - [ ] C. Calibration is the same as accuracy.
 - [ ] D. Calibration means that among people given score p, about a fraction p have the outcome.
@@ -144,20 +144,20 @@
 - [ ] D. Raising the confidence level from 90% to 99% widens the interval, other things equal.
 - [ ] E. A wider interval at the same confidence level signals more uncertainty.
 
-**18.** A hospital estimates 30-day readmission from follow-up calls that reach only part of the patients; poorer-health patients are reached less often, and health status is recorded for each patient. Which statements use the terms correctly? Check each statement that is true.  *(5 points)*
+**18.** In pandas, comparing a missing value (NaN) with a number using >, <, <= or == gives False, and using != gives True. A table has some rows with missing age, some with age 0 or below, and the rest positive. An analyst writes df[df['age'] > 0] to remove only the invalid ages. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Complete-case analysis (listwise deletion) is justified when the missingness is MCAR, meaning unrelated to the data.
-- [ ] B. When missingness depends on a recorded variable such as health status, weighting or imputing within strata can correct the bias.
-- [ ] C. Dropping the incomplete rows gives an unbiased estimate when missingness depends on health status.
-- [ ] D. Under MNAR, a sensitivity analysis shows how conclusions change under different assumptions about the missingness mechanism.
-- [ ] E. A missingness indicator is a technique that makes MNAR data identifiable from the observed values.
+- [ ] A. The filter removes the rows with missing age as well as the invalid ages, with no error.
+- [ ] B. The filter raises a warning that rows with missing values were removed.
+- [ ] C. The filter df[df['age'] != 0] keeps the rows with missing age, since NaN != 0 evaluates to True.
+- [ ] D. Removing rows with missing age leaves the segment mix unchanged when the blanks are concentrated in one segment.
+- [ ] E. A row-count assertion before and after a step is a cheap check for a silent drop.
 
 **19.** A table has an income column. Group B has 40% blank incomes and group A has 1%, and the overall missing rate is under 3%. A quality gate flags a column only when its overall missing rate is above 5%. Check each statement that is true.  *(5 points)*
 
-- [ ] A. A blank rate that differs by group means the missingness is not MCAR.
+- [ ] A. A blank rate that differs by group means the blanks are not spread at random across the table.
 - [ ] B. The gate on the overall rate can pass while one group holds most of the blanks.
 - [ ] C. Dropping the rows with a blank income, complete-case analysis, is safe because few rows are lost overall.
-- [ ] D. Missingness that depends on group but not on income within a group is MAR.
+- [ ] D. Missingness can depend on group without depending on the income value itself.
 - [ ] E. Reporting the missing rate within each group is a stratified check that the overall rate does not replace.
 
 **20.** An agent retries a failing tool call before giving up. Let X be the number of retries in one run, with P(X=0) = 0.50, P(X=1) = 0.30, P(X=2) = 0.15 and P(X=3) = 0.05. Which statements use the terms correctly? Check each statement that is true.  *(5 points)*

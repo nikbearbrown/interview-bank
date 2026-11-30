@@ -40,15 +40,15 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 - [ ] A. A preregistered hypothesis is one chosen after the data have been examined.
 - [ ] B. The raw p-value of a selected best result understates how easily chance produces such a result.
-- [ ] C. The Holm procedure controls the family-wise error rate and is less conservative than the Bonferroni correction.
+- [ ] C. A correction for multiple comparisons makes the threshold for each test stricter.
 - [ ] D. A Bonferroni-adjusted p-value is the raw p-value divided by the number of tests.
 - [ ] E. Picking the best of many variants after seeing the data is exploratory; testing the winner once on fresh held-out data with a pre-specified hypothesis is confirmatory.
 
-**Key:** A=F B=T C=T D=F E=T  |  `MA-3.9`  |  *3. Sampling, the central limit theorem and inference*  |  source: Exploratory versus confirmatory analysis, Holm, adjusted p-value, preregistration
+**Key:** A=F B=T C=T D=F E=T  |  `MA-3.9`  |  *3. Sampling, the central limit theorem and inference*  |  source: Exploratory versus confirmatory analysis, adjusted p-value, preregistration
 
 - A (false): Preregistration fixes the hypothesis and analysis plan before looking at the outcome data.
 - B (true): The smallest of many null p-values is routinely small.
-- C (true): Holm is a step-down method that rejects at least as many hypotheses as Bonferroni.
+- C (true): With many tests, a stricter threshold for each test keeps chance findings down.
 - D (false): The adjusted p-value is the raw value multiplied by the number of tests, capped at 1.
 - E (true): Confirmatory analysis fixes the hypothesis before the data are seen.
 
@@ -166,13 +166,13 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 **11.** A group screens 200 independent hypotheses, 20 of them true effects, using significance level 0.05 and power 0.80. Which statements use the terms correctly? Check each statement that is true.  *(5 points)*
 
-- [ ] A. The false discovery rate among significant results depends on the base rate of true effects, so alpha alone does not set it.
+- [ ] A. The share of significant results that are false depends on the base rate of true effects, so alpha alone does not set it.
 - [ ] B. Power is 1 minus the Type II error rate, the probability of detecting an effect that is real.
 - [ ] C. A significance level of 0.05 means that 95% of significant findings are real effects.
 - [ ] D. The significance level is the Type I error rate: the probability of rejecting a null hypothesis that is true.
 - [ ] E. A Type II error is a false positive.
 
-**Key:** A=T B=T C=F D=T E=F  |  `MA-3.3`  |  *3. Sampling, the central limit theorem and inference*  |  source: Type I error, Type II error, power, false discovery rate, base rate
+**Key:** A=T B=T C=F D=T E=F  |  `MA-3.3`  |  *3. Sampling, the central limit theorem and inference*  |  source: Type I error, Type II error, power, false findings, base rate
 
 - A (true): Where true effects are rare, false positives from many true nulls make up a large share of discoveries.
 - B (true): Type II error is a miss, and power is its complement.

@@ -206,7 +206,7 @@ A model says it is 90% confident on a set of cases and is right on 65% of them. 
 - [ ] B. Overconfidence means stated confidence exceeds observed accuracy.
 - [ ] C. Raising AUC repairs overconfidence.
 - [ ] D. The model is underconfident.
-- [ ] E. Expected calibration error is a ranking metric like AUC.
+- [ ] E. Calibration is a ranking property, like AUC.
 
 **Key:** A=T B=T C=F D=F E=F
 
@@ -216,7 +216,7 @@ A model says it is 90% confident on a set of cases and is right on 65% of them. 
 - B: The model claims more certainty than it earns.
 - C: AUC measures discrimination and does not fix the calibration gap.
 - D: Underconfidence is the opposite gap.
-- E: It averages the confidence-accuracy gap and is a calibration measure.
+- E: Calibration compares stated probability with observed frequency; AUC measures ranking.
 
 **Source:** Overconfidence
 
@@ -246,7 +246,7 @@ A user asks a language model "how sure are you?" and it answers "95% confident."
 
 An analyst prompts: "Tell me how accurate and how confident the model's 70% scores are." Choose the rewrites that use exact terms. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. Report discrimination as AUC and calibration as expected calibration error, as separate quantities.
+- [ ] A. Report discrimination and calibration as separate quantities.
 - [ ] B. Use the word accuracy for the share of predictions that are correct.
 - [ ] C. Report AUC to show the scores are calibrated.
 - [ ] D. Call the bootstrap interval for accuracy a posterior.

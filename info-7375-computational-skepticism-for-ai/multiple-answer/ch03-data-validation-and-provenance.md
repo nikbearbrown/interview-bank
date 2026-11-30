@@ -137,7 +137,7 @@ A database lists the annualized returns of investment funds that are still opera
 A lender approved applicants with a fixed rule on a legacy score, and repayment outcomes exist only for approved applicants. The lender plans to train a model on the approved loans and use it to score all future applicants. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
 - [ ] A. Having outcomes for just the approved applicants is called the selective labels problem.
-- [ ] B. Because a fixed rule rejected applicants, the missing outcomes are MCAR.
+- [ ] B. Because a fixed rule rejected applicants, the missing outcomes are unrelated to risk.
 - [ ] C. Accuracy measured on the approved loans is an unbiased estimate of accuracy across the full applicant pool.
 - [ ] D. Reject inference means dropping the rejected applicants from the data.
 - [ ] E. Predicting in a score range that the old rule rejected is extrapolation beyond the range covered by the training data.
@@ -147,53 +147,31 @@ A lender approved applicants with a fixed rule on a legacy score, and repayment 
 **Why:**
 
 - A: Selective labels describes outcomes that are observed only for cases that a prior decision rule let through.
-- B: Missingness depends on the legacy score, which is related to risk, so it is not missing completely at random.
+- B: Missingness depends on the legacy score, which is related to risk.
 - C: Evaluation on a selected subset describes that subset, and the rejected region is untested.
 - D: Reject inference is the set of methods that estimate outcomes for rejected applicants using stated assumptions.
 - E: Extrapolation is prediction outside the region where the model saw data, so its behavior there is an assumption.
 
 **Source:** Selective labels, reject inference and extrapolation
 
-## MA-ch03.9
-
-A dataset has blank values in several columns. The standard missingness mechanisms are MCAR (missing completely at random), MAR (missing at random, given the observed data) and MNAR (missing not at random). Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. Younger respondents skipping an income question more often, with skipping unrelated to income within age groups, is MAR.
-- [ ] B. High earners skipping an income question because of how much they earn is MAR.
-- [ ] C. Sensor readings lost at random moments, unrelated to the quantity measured, are MCAR.
-- [ ] D. Tests on the observed data can confirm that missingness is MAR rather than MNAR given enough rows.
-- [ ] E. A patient skipping a final visit because the measured condition has worsened is MNAR.
-
-**Key:** A=T B=F C=T D=F E=T
-
-**Why:**
-
-- A: When missingness depends on an observed variable such as age, and on nothing further, the mechanism is MAR.
-- B: Missingness driven by the unobserved value itself is MNAR.
-- C: MCAR means the chance of a blank is independent of observed and unobserved values.
-- D: MAR and MNAR differ in dependence on values that were not recorded, which the observed data cannot reveal.
-- E: A blank caused by the value it hides is the defining case of MNAR.
-
-**Source:** MCAR, MAR and MNAR
-
 ## MA-ch03.10
 
 A table has an income column. Group B has 40% blank incomes and group A has 1%, and the overall missing rate is under 3%. A quality gate flags a column only when its overall missing rate is above 5%. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. A blank rate that differs by group means the missingness is not MCAR.
+- [ ] A. A blank rate that differs by group means the blanks are not spread at random across the table.
 - [ ] B. The gate on the overall rate can pass while one group holds most of the blanks.
 - [ ] C. Dropping the rows with a blank income, complete-case analysis, is safe because few rows are lost overall.
-- [ ] D. Missingness that depends on group but not on income within a group is MAR.
+- [ ] D. Missingness can depend on group without depending on the income value itself.
 - [ ] E. Reporting the missing rate within each group is a stratified check that the overall rate does not replace.
 
 **Key:** A=T B=T C=F D=T E=T
 
 **Why:**
 
-- A: MCAR requires the chance of a blank to be independent of observed variables such as group.
+- A: If blanks were unrelated to everything, the rate would be about the same in each group.
 - B: An aggregate rate hides concentration, so a small overall rate says little about a subgroup.
 - C: Complete-case analysis removes much of group B, which changes the group mix and can bias results about B.
-- D: Dependence on an observed variable alone is the definition of MAR.
+- D: The chance of a blank can follow an observed variable such as group.
 - E: A stratified check computes a statistic within subgroups, which exposes differences that an overall figure averages away.
 
 **Source:** Differential missingness and stratified checks
@@ -219,28 +197,6 @@ An analyst fills the blanks of a numeric column with the mean of the observed va
 - E: A median differs from the mean in a skewed column, so filling with it moves the mean.
 
 **Source:** Mean imputation
-
-## MA-ch03.12
-
-An analyst decides how to handle blanks in a numeric column and knows the mechanism that produced them. Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. Under MCAR, complete-case analysis (listwise deletion) gives an unbiased mean at the cost of precision.
-- [ ] B. Multiple imputation creates one best completed dataset and discards the uncertainty about the filled values.
-- [ ] C. Filling a categorical column with its mean is a meaningful imputation.
-- [ ] D. When the largest values go missing because they are large, the mechanism is MAR and deletion leaves the mean unbiased.
-- [ ] E. When missingness depends on an observed column, imputing within groups of that column reduces bias compared with deleting rows.
-
-**Key:** A=T B=F C=F D=F E=T
-
-**Why:**
-
-- A: Under MCAR the complete rows are a random subset, so deletion loses information but not accuracy.
-- B: Multiple imputation creates several completed datasets and pools the results so imputation uncertainty is carried through.
-- C: A mean of categories has no meaning; the most frequent class or a model-based method is used instead.
-- D: Values missing because of their size are MNAR, and deleting them leaves a truncated, biased sample.
-- E: Under MAR, conditioning on the observed driver of missingness lets the imputation reflect the missing rows.
-
-**Source:** Complete-case analysis and multiple imputation
 
 ## MA-ch03.13
 
@@ -682,50 +638,6 @@ A company runs an opt-in poll on its own website and reports that 82% of respond
 
 **Source:** Self-selection, voluntary response and probability samples
 
-## MA-ch03.34
-
-A dataset of loan applicants has an income column with many blanks. A missingness plot shows that blanks are far more common among applicants under 25, and the blank rate does not differ by region or loan size. Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. A blank rate that differs by age rules out MCAR.
-- [ ] B. The observed data distinguish MAR from MNAR by comparing blank rates across age groups.
-- [ ] C. A sensitivity analysis varies the assumed link between missingness and the unobserved income to see how results change.
-- [ ] D. Dropping the blank rows is the handling that fits MAR.
-- [ ] E. MNAR means missingness depends on observed variables such as age.
-
-**Key:** A=T B=F C=T D=F E=F
-
-**Why:**
-
-- A: MCAR requires blanks to be unrelated to observed variables, and age is observed.
-- B: Telling MAR from MNAR requires knowing whether blanks depend on income itself, which was not recorded.
-- C: Sensitivity analysis tests how conclusions hold under alternative assumptions about unobservable mechanisms.
-- D: Under MAR, a method that uses age, such as imputation or stratified analysis, fits better than deletion.
-- E: MNAR means missingness depends on the unobserved value; dependence on observed variables is MAR.
-
-**Source:** Judging the missingness mechanism and sensitivity analysis
-
-## MA-ch03.35
-
-A team must treat a numeric predictor with 15% blank values before fitting a regression. They are comparing complete-case analysis, mean filling and multiple imputation. Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. Under MNAR, multiple imputation corrects bias without further assumptions.
-- [ ] B. Multiple imputation assumes MAR given the variables in the imputation model.
-- [ ] C. Complete-case analysis is also called listwise deletion.
-- [ ] D. Mean filling assumes MCAR.
-- [ ] E. Sensitivity analysis reports how results change under alternative assumptions about the missing values.
-
-**Key:** A=F B=T C=T D=T E=T
-
-**Why:**
-
-- A: MNAR calls for explicit modeling of the missingness or sensitivity analysis, not a method that assumes MAR.
-- B: Multiple imputation draws plausible values conditional on the observed variables in the model.
-- C: Listwise deletion removes any row with a blank, which is the complete-case approach.
-- D: Mean filling treats missing values as typical of the observed ones, which holds under MCAR.
-- E: Sensitivity analysis shows how much conclusions depend on an untestable assumption.
-
-**Source:** Choosing among missing-data treatments
-
 ## MA-ch03.36
 
 A content-moderation team has each post labeled once by a crowd worker, and a pilot with two independent workers gives only moderate agreement between them. Check each statement that is true. Each statement is worth 1 point (5 points total).
@@ -942,7 +854,7 @@ An analyst gives an AI tool the instruction: clean the data, remove duplicates a
 - B: Clean is a vague word that hides the operations, thresholds and assumptions.
 - C: A named rule can be checked and reproduced, while bad is a judgment.
 - D: On visit-level data that instruction collapses distinct visits into one row per patient.
-- E: Imputation is the method, and the mechanism, MCAR, MAR or MNAR, states the assumption behind it.
+- E: Imputation is the method, and the reason the values are missing states the assumption behind it.
 
 **Source:** Precise wording in prompts for data cleaning
 

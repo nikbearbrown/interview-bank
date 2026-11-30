@@ -5,7 +5,7 @@
     "points": 5,
     "rule": "Five statements, each true or false, 1 point each. The student checks the statements they believe are true. A statement scores 1 point if it is checked and true, or unchecked and false; otherwise 0."
   },
-  "count": 445,
+  "count": 433,
   "chapters": {
     "foundations": "Foundations (probability and statistics for skeptics)",
     "1": "Chapter 1: The skeptic's toolkit",
@@ -245,7 +245,7 @@
         },
         {
           "label": "B",
-          "text": "The vendor's \"accuracy\" claim reports the false discovery rate of the detector.",
+          "text": "The vendor's \"accuracy\" claim reports the share of flags that are wrong.",
           "correct": false,
           "explanation": "The claim reports error rates conditional on the true class, not the share of flags that are wrong."
         },
@@ -696,12 +696,12 @@
       "chapter": null,
       "group": "foundations",
       "section": "3. Sampling, the central limit theorem and inference",
-      "source": "Type I error, Type II error, power, false discovery rate, base rate",
+      "source": "Type I error, Type II error, power, false findings, base rate",
       "stem": "A group screens 200 independent hypotheses, 20 of them true effects, using significance level 0.05 and power 0.80. Which statements use the terms correctly? Check each statement that is true.",
       "statements": [
         {
           "label": "A",
-          "text": "The false discovery rate among significant results depends on the base rate of true effects, so alpha alone does not set it.",
+          "text": "The share of significant results that are false depends on the base rate of true effects, so alpha alone does not set it.",
           "correct": true,
           "explanation": "Where true effects are rare, false positives from many true nulls make up a large share of discoveries."
         },
@@ -728,48 +728,6 @@
           "text": "A Type II error is a false positive.",
           "correct": false,
           "explanation": "A Type II error is a false negative; a false positive is a Type I error."
-        }
-      ]
-    },
-    {
-      "id": "MA-3.4",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": null,
-      "group": "foundations",
-      "section": "3. Sampling, the central limit theorem and inference",
-      "source": "Multiple comparisons, Bonferroni, family-wise error rate, false discovery rate",
-      "stem": "A team tests 20 prompt variants against a baseline, each at significance level 0.05, and none truly differs. Which statements use the terms correctly? Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "The family-wise error rate is the expected share of false findings among the discoveries.",
-          "correct": false,
-          "explanation": "That describes the false discovery rate; the family-wise error rate is the probability of at least one false positive."
-        },
-        {
-          "label": "B",
-          "text": "The false discovery rate is the expected proportion of false findings among the results declared significant.",
-          "correct": true,
-          "explanation": "It is a weaker guarantee than controlling the family-wise error rate."
-        },
-        {
-          "label": "C",
-          "text": "Testing 20 variants and reporting the best raw p-value is a multiple comparisons (multiplicity) problem.",
-          "correct": true,
-          "explanation": "The chance of at least one false positive grows with the number of tests."
-        },
-        {
-          "label": "D",
-          "text": "The Benjamini–Hochberg procedure controls the family-wise error rate.",
-          "correct": false,
-          "explanation": "Benjamini–Hochberg controls the false discovery rate; Bonferroni and Holm control the family-wise error rate."
-        },
-        {
-          "label": "E",
-          "text": "The Bonferroni correction divides the significance level by the number of tests.",
-          "correct": true,
-          "explanation": "With 20 tests the per-test threshold becomes 0.05 / 20 = 0.0025."
         }
       ]
     },
@@ -948,7 +906,7 @@
       "chapter": null,
       "group": "foundations",
       "section": "3. Sampling, the central limit theorem and inference",
-      "source": "Exploratory versus confirmatory analysis, Holm, adjusted p-value, preregistration",
+      "source": "Exploratory versus confirmatory analysis, adjusted p-value, preregistration",
       "stem": "A team compares 40 prompt variants with a baseline, announces the best variant as significant at p = 0.03, and then plans a follow-up. Which statements use the terms correctly? Check each statement that is true.",
       "statements": [
         {
@@ -965,9 +923,9 @@
         },
         {
           "label": "C",
-          "text": "The Holm procedure controls the family-wise error rate and is less conservative than the Bonferroni correction.",
+          "text": "A correction for multiple comparisons makes the threshold for each test stricter.",
           "correct": true,
-          "explanation": "Holm is a step-down method that rejects at least as many hypotheses as Bonferroni."
+          "explanation": "With many tests, a stricter threshold for each test keeps chance findings down."
         },
         {
           "label": "D",
@@ -1068,48 +1026,6 @@
       ]
     },
     {
-      "id": "MA-4.1",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": null,
-      "group": "foundations",
-      "section": "4. Exploratory data analysis, data quality and missing data",
-      "source": "MCAR, MAR, MNAR",
-      "stem": "A survey records age for each respondent and asks for income, which some respondents leave blank. Which statements use the missingness terms correctly? Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Missing not at random (MNAR) means missingness depends on the unobserved value itself, such as higher earners skipping because of income.",
-          "correct": true,
-          "explanation": "The reason for the gap is the very value that is absent."
-        },
-        {
-          "label": "B",
-          "text": "Whether income is missing not at random can be confirmed from the observed values alone.",
-          "correct": false,
-          "explanation": "The observed data cannot reveal dependence on unobserved values; it takes outside knowledge or assumptions."
-        },
-        {
-          "label": "C",
-          "text": "Higher earners skipping the income question because of their income is missing at random.",
-          "correct": false,
-          "explanation": "Missingness driven by the value itself is MNAR, not MAR."
-        },
-        {
-          "label": "D",
-          "text": "Missing completely at random (MCAR) means missingness is unrelated to the observed variables and to the unobserved values.",
-          "correct": true,
-          "explanation": "MCAR is the least problematic missingness mechanism."
-        },
-        {
-          "label": "E",
-          "text": "Missing at random (MAR) means missingness depends on observed variables, such as older respondents skipping more often, and not on the missing value itself.",
-          "correct": true,
-          "explanation": "Conditioning on the observed variable removes the dependence."
-        }
-      ]
-    },
-    {
       "id": "MA-4.2",
       "type": "multiple-answer",
       "points": 5,
@@ -1121,7 +1037,7 @@
       "statements": [
         {
           "label": "A",
-          "text": "Mean imputation removes the bias when missingness is MNAR.",
+          "text": "Mean imputation removes the bias when values are missing because of what they are.",
           "correct": false,
           "explanation": "If missingness depends on the missing value, filling with the observed mean keeps the bias."
         },
@@ -1274,48 +1190,6 @@
           "text": "Pearson correlation is a robust statistic that one outlier barely changes.",
           "correct": false,
           "explanation": "One far point can move the correlation from near 0 to near 1."
-        }
-      ]
-    },
-    {
-      "id": "MA-4.6",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": null,
-      "group": "foundations",
-      "section": "4. Exploratory data analysis, data quality and missing data",
-      "source": "Complete-case analysis, inverse probability weighting, sensitivity analysis, missingness indicator",
-      "stem": "A hospital estimates 30-day readmission from follow-up calls that reach only part of the patients; poorer-health patients are reached less often, and health status is recorded for each patient. Which statements use the terms correctly? Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Complete-case analysis (listwise deletion) is justified when the missingness is MCAR, meaning unrelated to the data.",
-          "correct": true,
-          "explanation": "Dropping incomplete rows leaves an unbiased subsample only under MCAR."
-        },
-        {
-          "label": "B",
-          "text": "When missingness depends on a recorded variable such as health status, weighting or imputing within strata can correct the bias.",
-          "correct": true,
-          "explanation": "Inverse probability weighting and stratified imputation use the observed variable."
-        },
-        {
-          "label": "C",
-          "text": "Dropping the incomplete rows gives an unbiased estimate when missingness depends on health status.",
-          "correct": false,
-          "explanation": "Under MAR, complete-case analysis is biased because the reached patients differ from the rest."
-        },
-        {
-          "label": "D",
-          "text": "Under MNAR, a sensitivity analysis shows how conclusions change under different assumptions about the missingness mechanism.",
-          "correct": true,
-          "explanation": "The observed data cannot settle the mechanism, so assumptions are varied."
-        },
-        {
-          "label": "E",
-          "text": "A missingness indicator is a technique that makes MNAR data identifiable from the observed values.",
-          "correct": false,
-          "explanation": "A missingness indicator is a column that records which values were missing; it does not make the mechanism identifiable."
         }
       ]
     },
@@ -1925,7 +1799,7 @@
         },
         {
           "label": "B",
-          "text": "The chance of at least one false positive across a set of tests is the familywise error rate, and it rises with the number of comparisons.",
+          "text": "The chance of at least one false positive across a set of tests rises with the number of comparisons.",
           "correct": true,
           "explanation": "Each added test adds another chance of a spurious result."
         },
@@ -4512,90 +4386,6 @@
       ]
     },
     {
-      "id": "MA-ch02.32",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 2,
-      "group": "chapter",
-      "section": null,
-      "source": "Expected and maximum calibration error",
-      "stem": "An evaluation reports a single expected calibration error (ECE) for a classifier, with predictions grouped into bins. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "ECE is the misclassification rate at a 0.5 cutoff.",
-          "correct": false,
-          "explanation": "ECE measures probability gaps, not classification errors."
-        },
-        {
-          "label": "B",
-          "text": "ECE is the count-weighted mean absolute gap between mean predicted probability and observed frequency across bins.",
-          "correct": true,
-          "explanation": "Weighting by bin count makes ECE an average over cases."
-        },
-        {
-          "label": "C",
-          "text": "A perfectly calibrated model has a measured ECE of zero on a finite test set.",
-          "correct": false,
-          "explanation": "Sampling noise gives a positive expected ECE even for a perfectly calibrated model."
-        },
-        {
-          "label": "D",
-          "text": "Maximum calibration error is the count-weighted average of the bin gaps.",
-          "correct": false,
-          "explanation": "Maximum calibration error is the largest gap among the bins, not a weighted average."
-        },
-        {
-          "label": "E",
-          "text": "ECE does not depend on the number and placement of bins.",
-          "correct": false,
-          "explanation": "Different binning schemes give different ECE values."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch02.33",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 2,
-      "group": "chapter",
-      "section": null,
-      "source": "Subgroup calibration",
-      "stem": "A classifier reports confidence 0.90 for every held-out case. Group X is 80% correct and group Y is 100% correct, in equal numbers. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Pooled calibration implies each group is calibrated.",
-          "correct": false,
-          "explanation": "The pooled average can be correct while each group is miscalibrated."
-        },
-        {
-          "label": "B",
-          "text": "A pooled calibration check suffices to show each group is calibrated.",
-          "correct": false,
-          "explanation": "Calibration should be checked within subgroups because offsetting errors hide in the aggregate."
-        },
-        {
-          "label": "C",
-          "text": "A single global rescaling fitted on the pooled data would find nothing to correct.",
-          "correct": true,
-          "explanation": "The pooled point already lies on the diagonal."
-        },
-        {
-          "label": "D",
-          "text": "Overconfidence means stated confidence is below observed accuracy.",
-          "correct": false,
-          "explanation": "Overconfidence is stated confidence above observed accuracy."
-        },
-        {
-          "label": "E",
-          "text": "Pooled calibration at 0.90 coexists with overconfidence for group X and underconfidence for group Y.",
-          "correct": true,
-          "explanation": "Opposite gaps average out in the pool."
-        }
-      ]
-    },
-    {
       "id": "MA-ch02.34",
       "type": "multiple-answer",
       "points": 5,
@@ -4812,12 +4602,12 @@
       "chapter": 2,
       "group": "chapter",
       "section": null,
-      "source": "Base rate neglect, false positive rate and false discovery rate",
+      "source": "Base rate neglect, false positive rate and the share of false flags",
       "stem": "An analyst writes: \"The false positive rate is 5%, so 95% of the alerts are real.\" Check each statement that is true.",
       "statements": [
         {
           "label": "A",
-          "text": "The false positive rate and the false discovery rate are the same quantity.",
+          "text": "The false positive rate and the share of flags that are false are the same quantity.",
           "correct": false,
           "explanation": "One conditions on true status and the other on the flag."
         },
@@ -4841,7 +4631,7 @@
         },
         {
           "label": "E",
-          "text": "The false discovery rate is the share of flags that are false, which is 1 minus precision.",
+          "text": "The share of flags that are false is 1 minus precision.",
           "correct": true,
           "explanation": "It is P(negative | flag)."
         }
@@ -5243,9 +5033,9 @@
         },
         {
           "label": "B",
-          "text": "Because a fixed rule rejected applicants, the missing outcomes are MCAR.",
+          "text": "Because a fixed rule rejected applicants, the missing outcomes are unrelated to risk.",
           "correct": false,
-          "explanation": "Missingness depends on the legacy score, which is related to risk, so it is not missing completely at random."
+          "explanation": "Missingness depends on the legacy score, which is related to risk."
         },
         {
           "label": "C",
@@ -5268,48 +5058,6 @@
       ]
     },
     {
-      "id": "MA-ch03.9",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 3,
-      "group": "chapter",
-      "section": null,
-      "source": "MCAR, MAR and MNAR",
-      "stem": "A dataset has blank values in several columns. The standard missingness mechanisms are MCAR (missing completely at random), MAR (missing at random, given the observed data) and MNAR (missing not at random). Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Younger respondents skipping an income question more often, with skipping unrelated to income within age groups, is MAR.",
-          "correct": true,
-          "explanation": "When missingness depends on an observed variable such as age, and on nothing further, the mechanism is MAR."
-        },
-        {
-          "label": "B",
-          "text": "High earners skipping an income question because of how much they earn is MAR.",
-          "correct": false,
-          "explanation": "Missingness driven by the unobserved value itself is MNAR."
-        },
-        {
-          "label": "C",
-          "text": "Sensor readings lost at random moments, unrelated to the quantity measured, are MCAR.",
-          "correct": true,
-          "explanation": "MCAR means the chance of a blank is independent of observed and unobserved values."
-        },
-        {
-          "label": "D",
-          "text": "Tests on the observed data can confirm that missingness is MAR rather than MNAR given enough rows.",
-          "correct": false,
-          "explanation": "MAR and MNAR differ in dependence on values that were not recorded, which the observed data cannot reveal."
-        },
-        {
-          "label": "E",
-          "text": "A patient skipping a final visit because the measured condition has worsened is MNAR.",
-          "correct": true,
-          "explanation": "A blank caused by the value it hides is the defining case of MNAR."
-        }
-      ]
-    },
-    {
       "id": "MA-ch03.10",
       "type": "multiple-answer",
       "points": 5,
@@ -5321,9 +5069,9 @@
       "statements": [
         {
           "label": "A",
-          "text": "A blank rate that differs by group means the missingness is not MCAR.",
+          "text": "A blank rate that differs by group means the blanks are not spread at random across the table.",
           "correct": true,
-          "explanation": "MCAR requires the chance of a blank to be independent of observed variables such as group."
+          "explanation": "If blanks were unrelated to everything, the rate would be about the same in each group."
         },
         {
           "label": "B",
@@ -5339,9 +5087,9 @@
         },
         {
           "label": "D",
-          "text": "Missingness that depends on group but not on income within a group is MAR.",
+          "text": "Missingness can depend on group without depending on the income value itself.",
           "correct": true,
-          "explanation": "Dependence on an observed variable alone is the definition of MAR."
+          "explanation": "The chance of a blank can follow an observed variable such as group."
         },
         {
           "label": "E",
@@ -5390,48 +5138,6 @@
           "text": "Median imputation leaves the column mean unchanged in a skewed column.",
           "correct": false,
           "explanation": "A median differs from the mean in a skewed column, so filling with it moves the mean."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch03.12",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 3,
-      "group": "chapter",
-      "section": null,
-      "source": "Complete-case analysis and multiple imputation",
-      "stem": "An analyst decides how to handle blanks in a numeric column and knows the mechanism that produced them. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Under MCAR, complete-case analysis (listwise deletion) gives an unbiased mean at the cost of precision.",
-          "correct": true,
-          "explanation": "Under MCAR the complete rows are a random subset, so deletion loses information but not accuracy."
-        },
-        {
-          "label": "B",
-          "text": "Multiple imputation creates one best completed dataset and discards the uncertainty about the filled values.",
-          "correct": false,
-          "explanation": "Multiple imputation creates several completed datasets and pools the results so imputation uncertainty is carried through."
-        },
-        {
-          "label": "C",
-          "text": "Filling a categorical column with its mean is a meaningful imputation.",
-          "correct": false,
-          "explanation": "A mean of categories has no meaning; the most frequent class or a model-based method is used instead."
-        },
-        {
-          "label": "D",
-          "text": "When the largest values go missing because they are large, the mechanism is MAR and deletion leaves the mean unbiased.",
-          "correct": false,
-          "explanation": "Values missing because of their size are MNAR, and deleting them leaves a truncated, biased sample."
-        },
-        {
-          "label": "E",
-          "text": "When missingness depends on an observed column, imputing within groups of that column reduces bias compared with deleting rows.",
-          "correct": true,
-          "explanation": "Under MAR, conditioning on the observed driver of missingness lets the imputation reflect the missing rows."
         }
       ]
     },
@@ -6276,90 +5982,6 @@
       ]
     },
     {
-      "id": "MA-ch03.34",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 3,
-      "group": "chapter",
-      "section": null,
-      "source": "Judging the missingness mechanism and sensitivity analysis",
-      "stem": "A dataset of loan applicants has an income column with many blanks. A missingness plot shows that blanks are far more common among applicants under 25, and the blank rate does not differ by region or loan size. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "A blank rate that differs by age rules out MCAR.",
-          "correct": true,
-          "explanation": "MCAR requires blanks to be unrelated to observed variables, and age is observed."
-        },
-        {
-          "label": "B",
-          "text": "The observed data distinguish MAR from MNAR by comparing blank rates across age groups.",
-          "correct": false,
-          "explanation": "Telling MAR from MNAR requires knowing whether blanks depend on income itself, which was not recorded."
-        },
-        {
-          "label": "C",
-          "text": "A sensitivity analysis varies the assumed link between missingness and the unobserved income to see how results change.",
-          "correct": true,
-          "explanation": "Sensitivity analysis tests how conclusions hold under alternative assumptions about unobservable mechanisms."
-        },
-        {
-          "label": "D",
-          "text": "Dropping the blank rows is the handling that fits MAR.",
-          "correct": false,
-          "explanation": "Under MAR, a method that uses age, such as imputation or stratified analysis, fits better than deletion."
-        },
-        {
-          "label": "E",
-          "text": "MNAR means missingness depends on observed variables such as age.",
-          "correct": false,
-          "explanation": "MNAR means missingness depends on the unobserved value; dependence on observed variables is MAR."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch03.35",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 3,
-      "group": "chapter",
-      "section": null,
-      "source": "Choosing among missing-data treatments",
-      "stem": "A team must treat a numeric predictor with 15% blank values before fitting a regression. They are comparing complete-case analysis, mean filling and multiple imputation. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Under MNAR, multiple imputation corrects bias without further assumptions.",
-          "correct": false,
-          "explanation": "MNAR calls for explicit modeling of the missingness or sensitivity analysis, not a method that assumes MAR."
-        },
-        {
-          "label": "B",
-          "text": "Multiple imputation assumes MAR given the variables in the imputation model.",
-          "correct": true,
-          "explanation": "Multiple imputation draws plausible values conditional on the observed variables in the model."
-        },
-        {
-          "label": "C",
-          "text": "Complete-case analysis is also called listwise deletion.",
-          "correct": true,
-          "explanation": "Listwise deletion removes any row with a blank, which is the complete-case approach."
-        },
-        {
-          "label": "D",
-          "text": "Mean filling assumes MCAR.",
-          "correct": true,
-          "explanation": "Mean filling treats missing values as typical of the observed ones, which holds under MCAR."
-        },
-        {
-          "label": "E",
-          "text": "Sensitivity analysis reports how results change under alternative assumptions about the missing values.",
-          "correct": true,
-          "explanation": "Sensitivity analysis shows how much conclusions depend on an untestable assumption."
-        }
-      ]
-    },
-    {
       "id": "MA-ch03.36",
       "type": "multiple-answer",
       "points": 5,
@@ -6775,7 +6397,7 @@
           "label": "E",
           "text": "Fill in the blanks is imprecise, while naming imputation and the assumed missingness mechanism is exact.",
           "correct": true,
-          "explanation": "Imputation is the method, and the mechanism, MCAR, MAR or MNAR, states the assumption behind it."
+          "explanation": "Imputation is the method, and the reason the values are missing states the assumption behind it."
         }
       ]
     },
@@ -10679,9 +10301,9 @@
         },
         {
           "label": "E",
-          "text": "Testing many subgroups raises the family-wise error rate, the chance of at least one false positive.",
+          "text": "Testing many subgroups raises the chance of at least one false positive.",
           "correct": true,
-          "explanation": "The per-test rate applies to a single test, and errors accumulate across a family."
+          "explanation": "The per-test rate applies to a single test, and errors accumulate across the tests."
         }
       ]
     },
@@ -14382,48 +14004,6 @@
       ]
     },
     {
-      "id": "MA-ch07.8",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 7,
-      "group": "chapter",
-      "section": null,
-      "source": "Expected calibration error",
-      "stem": "A team reports the expected calibration error (ECE) of a probability score. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "ECE is the weighted average gap between score and observed positive rate across score bins.",
-          "correct": true,
-          "explanation": "Each bin's gap is weighted by the share of people in the bin."
-        },
-        {
-          "label": "B",
-          "text": "A low ECE means the true-positive rate is high.",
-          "correct": false,
-          "explanation": "ECE says nothing about the true-positive rate."
-        },
-        {
-          "label": "C",
-          "text": "A single pooled ECE for both groups is a calibration check by group.",
-          "correct": false,
-          "explanation": "Pooling can hide that one group is more miscalibrated than the other."
-        },
-        {
-          "label": "D",
-          "text": "ECE can be computed without outcome labels.",
-          "correct": false,
-          "explanation": "The observed positive rate in each bin needs the true outcomes."
-        },
-        {
-          "label": "E",
-          "text": "ECE measures the difference in true-positive rates between two groups.",
-          "correct": false,
-          "explanation": "It measures score-versus-outcome agreement, not a between-group difference in error rates."
-        }
-      ]
-    },
-    {
       "id": "MA-ch07.9",
       "type": "multiple-answer",
       "points": 5,
@@ -16013,9 +15593,9 @@
         },
         {
           "label": "E",
-          "text": "Expected calibration error is a ranking metric like AUC.",
+          "text": "Calibration is a ranking property, like AUC.",
           "correct": false,
-          "explanation": "It averages the confidence-accuracy gap and is a calibration measure."
+          "explanation": "Calibration compares stated probability with observed frequency; AUC measures ranking."
         }
       ]
     },
@@ -16073,7 +15653,7 @@
       "statements": [
         {
           "label": "A",
-          "text": "Report discrimination as AUC and calibration as expected calibration error, as separate quantities.",
+          "text": "Report discrimination and calibration as separate quantities.",
           "correct": true,
           "explanation": "The two properties are distinct and need distinct metrics."
         },
@@ -16310,90 +15890,6 @@
           "text": "Fuzzy matching or hashing of text shingles is a way to detect near-duplicates.",
           "correct": true,
           "explanation": "Those methods score similarity instead of requiring equality."
-        }
-      ]
-    },
-    {
-      "id": "MA-jargon.18",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": null,
-      "group": "foundations",
-      "section": "Jargon test: data validation and provenance",
-      "source": "MCAR vs MAR vs MNAR",
-      "stem": "Income is missing more often for people with high income, and a reviewer asks for the exact missingness type. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "MCAR means the chance of a value being missing is unrelated to observed and unobserved values.",
-          "correct": true,
-          "explanation": "MCAR is missing completely at random."
-        },
-        {
-          "label": "B",
-          "text": "MAR means missingness depends on observed variables but not on the missing value once they are accounted for.",
-          "correct": true,
-          "explanation": "MAR is missing at random given recorded variables."
-        },
-        {
-          "label": "C",
-          "text": "This pattern is MNAR, missing not at random.",
-          "correct": true,
-          "explanation": "Missingness depends on the unobserved value itself."
-        },
-        {
-          "label": "D",
-          "text": "Older respondents skipping a question, with age recorded, is MNAR.",
-          "correct": false,
-          "explanation": "It depends on an observed variable, so it is MAR."
-        },
-        {
-          "label": "E",
-          "text": "Dropping incomplete rows is unbiased under MNAR.",
-          "correct": false,
-          "explanation": "Under MNAR the remaining rows are a biased sample."
-        }
-      ]
-    },
-    {
-      "id": "MA-jargon.19",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": null,
-      "group": "foundations",
-      "section": "Jargon test: data validation and provenance",
-      "source": "Missingness situations",
-      "stem": "Match each situation to a missingness type. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Respondents with low recorded education skip an income question more often, which is MAR.",
-          "correct": true,
-          "explanation": "Missingness depends on a recorded variable."
-        },
-        {
-          "label": "B",
-          "text": "Imputing the column mean is a test that distinguishes MNAR from MAR.",
-          "correct": false,
-          "explanation": "Imputation is a repair, not a diagnostic of the mechanism."
-        },
-        {
-          "label": "C",
-          "text": "MCAR means missingness depends on the value that is missing.",
-          "correct": false,
-          "explanation": "That describes MNAR."
-        },
-        {
-          "label": "D",
-          "text": "A sensor drops readings at random because of power glitches unrelated to the readings, which is MCAR.",
-          "correct": true,
-          "explanation": "Unrelated causes give missing completely at random."
-        },
-        {
-          "label": "E",
-          "text": "Patients with the worst symptoms miss follow-up so their symptom score is missing, which is MAR.",
-          "correct": false,
-          "explanation": "Missingness depends on the unobserved score, so it is MNAR."
         }
       ]
     },
@@ -18047,9 +17543,9 @@
       "statements": [
         {
           "label": "A",
-          "text": "Expected calibration error summarizes the gap between predicted probability and observed frequency.",
+          "text": "A score can be well calibrated and still rank people poorly.",
           "correct": true,
-          "explanation": "It averages that gap across bins of predicted probability."
+          "explanation": "Calibration and discrimination are different properties."
         },
         {
           "label": "B",

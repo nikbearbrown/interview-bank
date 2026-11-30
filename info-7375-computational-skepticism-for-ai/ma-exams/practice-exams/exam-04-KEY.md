@@ -164,21 +164,21 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 - D (true): Equivalence testing sets a margin and tests that the effect lies within it.
 - E (true): Failing to reject is not the same as confirming no effect.
 
-**11.** Income is missing more often for people with high income, and a reviewer asks for the exact missingness type. Check each statement that is true.  *(5 points)*
+**11.** A team inner-joins a table of support tickets to a customer table on customer_id. Tickets from one region carry a legacy identifier format, so a large share of them find no match and vanish from the result, while other regions lose few rows. A missing-value report on the joined table shows zero blanks. Check each statement that is true.  *(5 points)*
 
-- [ ] A. MCAR means the chance of a value being missing is unrelated to observed and unobserved values.
-- [ ] B. MAR means missingness depends on observed variables but not on the missing value once they are accounted for.
-- [ ] C. This pattern is MNAR, missing not at random.
-- [ ] D. Older respondents skipping a question, with age recorded, is MNAR.
-- [ ] E. Dropping incomplete rows is unbiased under MNAR.
+- [ ] A. Tickets dropped by an inner join appear as blank cells, so a missing-value report flags them.
+- [ ] B. Comparing the row count before and after the join, ideally within each region, is row reconciliation.
+- [ ] C. A small overall loss rate shows that the dropped rows are spread evenly across regions.
+- [ ] D. A left join would keep the unmatched tickets and show blanks in the customer columns.
+- [ ] E. Losing rows to a legacy identifier format is an example of random measurement error in the remaining cells.
 
-**Key:** A=T B=T C=T D=F E=F  |  `MA-jargon.18`  |  *Jargon test: data validation and provenance*  |  source: MCAR vs MAR vs MNAR
+**Key:** A=F B=T C=F D=T E=F  |  `MA-ch03.2`  |  *None*  |  source: Row reconciliation and silent loss in joins
 
-- A (true): MCAR is missing completely at random.
-- B (true): MAR is missing at random given recorded variables.
-- C (true): Missingness depends on the unobserved value itself.
-- D (false): It depends on an observed variable, so it is MAR.
-- E (false): Under MNAR the remaining rows are a biased sample.
+- A (false): Rows removed by an inner join are absent rather than blank, so a cell-level report has nothing to flag.
+- B (true): Row reconciliation compares counts at each step against what was expected, and a per-group version shows where rows were lost.
+- C (false): An overall rate can mask a severe loss in a subgroup, which is a form of differential loss.
+- D (true): A left join preserves every row of the left table and fills the right-hand columns with blanks when no match exists.
+- E (false): Dropping whole rows is a coverage problem; measurement error concerns inaccurate values in rows that remain.
 
 **12.** A model says it is 90% confident on a set of cases and is right on 65% of them. Check each statement that is true.  *(5 points)*
 
@@ -186,7 +186,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 - [ ] B. Overconfidence means stated confidence exceeds observed accuracy.
 - [ ] C. Raising AUC repairs overconfidence.
 - [ ] D. The model is underconfident.
-- [ ] E. Expected calibration error is a ranking metric like AUC.
+- [ ] E. Calibration is a ranking property, like AUC.
 
 **Key:** A=T B=T C=F D=F E=F  |  `MA-jargon.10`  |  *Jargon test: probability and confidence*  |  source: Overconfidence
 
@@ -194,7 +194,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 - B (true): The model claims more certainty than it earns.
 - C (false): AUC measures discrimination and does not fix the calibration gap.
 - D (false): Underconfidence is the opposite gap.
-- E (false): It averages the confidence-accuracy gap and is a calibration measure.
+- E (false): Calibration compares stated probability with observed frequency; AUC measures ranking.
 
 **13.** A model that was well calibrated on its validation set is deployed on shifted data. Check each statement that is true.  *(5 points)*
 
@@ -246,7 +246,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 **16.** A column has 10 rows; five values are observed and five are missing. An analyst fills each blank with the observed mean and treats the 10 rows as real data. Which statements use the terms correctly? Check each statement that is true.  *(5 points)*
 
-- [ ] A. Mean imputation removes the bias when missingness is MNAR.
+- [ ] A. Mean imputation removes the bias when values are missing because of what they are.
 - [ ] B. Median imputation preserves the original variance.
 - [ ] C. Mean imputation leaves the sample mean unchanged and shrinks the sample variance.
 - [ ] D. Multiple imputation fills each blank once with the single best guess.

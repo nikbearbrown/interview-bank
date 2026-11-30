@@ -660,50 +660,6 @@ A classifier's probabilities are scored with log loss, defined as the mean negat
 
 **Source:** Log loss
 
-## MA-ch02.32
-
-An evaluation reports a single expected calibration error (ECE) for a classifier, with predictions grouped into bins. Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. ECE is the misclassification rate at a 0.5 cutoff.
-- [ ] B. ECE is the count-weighted mean absolute gap between mean predicted probability and observed frequency across bins.
-- [ ] C. A perfectly calibrated model has a measured ECE of zero on a finite test set.
-- [ ] D. Maximum calibration error is the count-weighted average of the bin gaps.
-- [ ] E. ECE does not depend on the number and placement of bins.
-
-**Key:** A=F B=T C=F D=F E=F
-
-**Why:**
-
-- A: ECE measures probability gaps, not classification errors.
-- B: Weighting by bin count makes ECE an average over cases.
-- C: Sampling noise gives a positive expected ECE even for a perfectly calibrated model.
-- D: Maximum calibration error is the largest gap among the bins, not a weighted average.
-- E: Different binning schemes give different ECE values.
-
-**Source:** Expected and maximum calibration error
-
-## MA-ch02.33
-
-A classifier reports confidence 0.90 for every held-out case. Group X is 80% correct and group Y is 100% correct, in equal numbers. Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. Pooled calibration implies each group is calibrated.
-- [ ] B. A pooled calibration check suffices to show each group is calibrated.
-- [ ] C. A single global rescaling fitted on the pooled data would find nothing to correct.
-- [ ] D. Overconfidence means stated confidence is below observed accuracy.
-- [ ] E. Pooled calibration at 0.90 coexists with overconfidence for group X and underconfidence for group Y.
-
-**Key:** A=F B=F C=T D=F E=T
-
-**Why:**
-
-- A: The pooled average can be correct while each group is miscalibrated.
-- B: Calibration should be checked within subgroups because offsetting errors hide in the aggregate.
-- C: The pooled point already lies on the diagonal.
-- D: Overconfidence is stated confidence above observed accuracy.
-- E: Opposite gaps average out in the pool.
-
-**Source:** Subgroup calibration
-
 ## MA-ch02.34
 
 A team applies temperature scaling to a classifier that outputs sigma(z) from a logit z. Check each statement that is true. Each statement is worth 1 point (5 points total).
@@ -818,11 +774,11 @@ A loan dashboard shows each decision with a score such as "87.3% likely to repay
 
 An analyst writes: "The false positive rate is 5%, so 95% of the alerts are real." Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. The false positive rate and the false discovery rate are the same quantity.
+- [ ] A. The false positive rate and the share of flags that are false are the same quantity.
 - [ ] B. The false positive rate is P(flag | negative).
 - [ ] C. Specificity equals 1 minus the false positive rate.
 - [ ] D. Ignoring the prevalence when reading a positive result is called base rate neglect.
-- [ ] E. The false discovery rate is the share of flags that are false, which is 1 minus precision.
+- [ ] E. The share of flags that are false is 1 minus precision.
 
 **Key:** A=F B=T C=T D=T E=T
 
@@ -834,7 +790,7 @@ An analyst writes: "The false positive rate is 5%, so 95% of the alerts are real
 - D: The share of real alerts depends on how common the condition is.
 - E: It is P(negative | flag).
 
-**Source:** Base rate neglect, false positive rate and false discovery rate
+**Source:** Base rate neglect, false positive rate and the share of false flags
 
 ## MA-ch02.40
 

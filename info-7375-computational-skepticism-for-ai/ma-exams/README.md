@@ -4,7 +4,7 @@
 
 ## Executive summary
 
-**What is here.** 445 multiple-answer questions (a bank by chapter), 6 ready-made practice exams of 20 questions each (120 different questions, no question repeated across forms; on 2026-11-30 two questions in exam 03 were swapped and six statements in exams 01, 02 and 04 reworded, to match the exam scope), their answer keys with a reason for every statement, and a cheat sheet.
+**What is here.** 433 multiple-answer questions (a bank by chapter), 6 ready-made practice exams of 20 questions each (120 different questions, no question repeated across forms; on 2026-11-30 eight questions were swapped across exams 01 to 05 and several statements reworded, to match the exam scope), their answer keys with a reason for every statement, and a cheat sheet.
 
 **How to use it.** Take a practice exam cold, mark it against the matching `-KEY` file, then follow the Why lines for anything you missed. Use the cheat sheet for the terms; the glossary has every term the bank tests.
 

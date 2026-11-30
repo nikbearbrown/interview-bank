@@ -119,7 +119,7 @@ A mail filter knows that 30% of messages are spam, that the word "urgent" appear
 A school buys a detector that labels essays "AI-written" and states it is "98% accurate", meaning it flags 98% of AI-written essays and wrongly flags 2% of human-written essays. A teacher asks how likely a flagged essay is to be AI-written. Which statements are correct? Check each statement that is true. Each statement is worth 1 point (5 points total).
 
 - [ ] A. When AI-written essays are rare, the positive predictive value of a flag is higher than when they are common.
-- [ ] B. The vendor's "accuracy" claim reports the false discovery rate of the detector.
+- [ ] B. The vendor's "accuracy" claim reports the share of flags that are wrong.
 - [ ] C. Treating P(flagged | AI-written) as if it were P(AI-written | flagged) is an application of the law of total probability.
 - [ ] D. The vendor's 98% is a sensitivity, P(flagged | AI-written), and it does not answer the teacher's question.
 - [ ] E. The teacher's question asks for the positive predictive value of a flag.
@@ -364,7 +364,7 @@ An A/B test with 20,000 users per arm gives a two-sided p-value of 0.048 for a 0
 
 A group screens 200 independent hypotheses, 20 of them true effects, using significance level 0.05 and power 0.80. Which statements use the terms correctly? Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. The false discovery rate among significant results depends on the base rate of true effects, so alpha alone does not set it.
+- [ ] A. The share of significant results that are false depends on the base rate of true effects, so alpha alone does not set it.
 - [ ] B. Power is 1 minus the Type II error rate, the probability of detecting an effect that is real.
 - [ ] C. A significance level of 0.05 means that 95% of significant findings are real effects.
 - [ ] D. The significance level is the Type I error rate: the probability of rejecting a null hypothesis that is true.
@@ -380,29 +380,7 @@ A group screens 200 independent hypotheses, 20 of them true effects, using signi
 - D: Type I error is a false positive among true nulls.
 - E: A Type II error is a false negative; a false positive is a Type I error.
 
-**Source:** Type I error, Type II error, power, false discovery rate, base rate
-
-## MA-3.4
-
-A team tests 20 prompt variants against a baseline, each at significance level 0.05, and none truly differs. Which statements use the terms correctly? Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. The family-wise error rate is the expected share of false findings among the discoveries.
-- [ ] B. The false discovery rate is the expected proportion of false findings among the results declared significant.
-- [ ] C. Testing 20 variants and reporting the best raw p-value is a multiple comparisons (multiplicity) problem.
-- [ ] D. The Benjamini–Hochberg procedure controls the family-wise error rate.
-- [ ] E. The Bonferroni correction divides the significance level by the number of tests.
-
-**Key:** A=F B=T C=T D=F E=T
-
-**Why:**
-
-- A: That describes the false discovery rate; the family-wise error rate is the probability of at least one false positive.
-- B: It is a weaker guarantee than controlling the family-wise error rate.
-- C: The chance of at least one false positive grows with the number of tests.
-- D: Benjamini–Hochberg controls the false discovery rate; Bonferroni and Holm control the family-wise error rate.
-- E: With 20 tests the per-test threshold becomes 0.05 / 20 = 0.0025.
-
-**Source:** Multiple comparisons, Bonferroni, family-wise error rate, false discovery rate
+**Source:** Type I error, Type II error, power, false findings, base rate
 
 ## MA-3.5
 
@@ -498,7 +476,7 @@ A team compares 40 prompt variants with a baseline, announces the best variant a
 
 - [ ] A. A preregistered hypothesis is one chosen after the data have been examined.
 - [ ] B. The raw p-value of a selected best result understates how easily chance produces such a result.
-- [ ] C. The Holm procedure controls the family-wise error rate and is less conservative than the Bonferroni correction.
+- [ ] C. A correction for multiple comparisons makes the threshold for each test stricter.
 - [ ] D. A Bonferroni-adjusted p-value is the raw p-value divided by the number of tests.
 - [ ] E. Picking the best of many variants after seeing the data is exploratory; testing the winner once on fresh held-out data with a pre-specified hypothesis is confirmatory.
 
@@ -508,11 +486,11 @@ A team compares 40 prompt variants with a baseline, announces the best variant a
 
 - A: Preregistration fixes the hypothesis and analysis plan before looking at the outcome data.
 - B: The smallest of many null p-values is routinely small.
-- C: Holm is a step-down method that rejects at least as many hypotheses as Bonferroni.
+- C: With many tests, a stricter threshold for each test keeps chance findings down.
 - D: The adjusted p-value is the raw value multiplied by the number of tests, capped at 1.
 - E: Confirmatory analysis fixes the hypothesis before the data are seen.
 
-**Source:** Exploratory versus confirmatory analysis, Holm, adjusted p-value, preregistration
+**Source:** Exploratory versus confirmatory analysis, adjusted p-value, preregistration
 
 ## MA-3.10
 
@@ -560,33 +538,11 @@ An analyst describes four data problems in plain words. Which statements name th
 
 # 4. Exploratory data analysis, data quality and missing data
 
-## MA-4.1
-
-A survey records age for each respondent and asks for income, which some respondents leave blank. Which statements use the missingness terms correctly? Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. Missing not at random (MNAR) means missingness depends on the unobserved value itself, such as higher earners skipping because of income.
-- [ ] B. Whether income is missing not at random can be confirmed from the observed values alone.
-- [ ] C. Higher earners skipping the income question because of their income is missing at random.
-- [ ] D. Missing completely at random (MCAR) means missingness is unrelated to the observed variables and to the unobserved values.
-- [ ] E. Missing at random (MAR) means missingness depends on observed variables, such as older respondents skipping more often, and not on the missing value itself.
-
-**Key:** A=T B=F C=F D=T E=T
-
-**Why:**
-
-- A: The reason for the gap is the very value that is absent.
-- B: The observed data cannot reveal dependence on unobserved values; it takes outside knowledge or assumptions.
-- C: Missingness driven by the value itself is MNAR, not MAR.
-- D: MCAR is the least problematic missingness mechanism.
-- E: Conditioning on the observed variable removes the dependence.
-
-**Source:** MCAR, MAR, MNAR
-
 ## MA-4.2
 
 A column has 10 rows; five values are observed and five are missing. An analyst fills each blank with the observed mean and treats the 10 rows as real data. Which statements use the terms correctly? Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. Mean imputation removes the bias when missingness is MNAR.
+- [ ] A. Mean imputation removes the bias when values are missing because of what they are.
 - [ ] B. Median imputation preserves the original variance.
 - [ ] C. Mean imputation leaves the sample mean unchanged and shrinks the sample variance.
 - [ ] D. Multiple imputation fills each blank once with the single best guess.
@@ -669,28 +625,6 @@ An analyst summarizes data with statistics and plots. Which statements use the t
 - E: One far point can move the correlation from near 0 to near 1.
 
 **Source:** Pearson correlation, sentinel value, Anscombe's quartet, correlation versus causation
-
-## MA-4.6
-
-A hospital estimates 30-day readmission from follow-up calls that reach only part of the patients; poorer-health patients are reached less often, and health status is recorded for each patient. Which statements use the terms correctly? Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. Complete-case analysis (listwise deletion) is justified when the missingness is MCAR, meaning unrelated to the data.
-- [ ] B. When missingness depends on a recorded variable such as health status, weighting or imputing within strata can correct the bias.
-- [ ] C. Dropping the incomplete rows gives an unbiased estimate when missingness depends on health status.
-- [ ] D. Under MNAR, a sensitivity analysis shows how conclusions change under different assumptions about the missingness mechanism.
-- [ ] E. A missingness indicator is a technique that makes MNAR data identifiable from the observed values.
-
-**Key:** A=T B=T C=F D=T E=F
-
-**Why:**
-
-- A: Dropping incomplete rows leaves an unbiased subsample only under MCAR.
-- B: Inverse probability weighting and stratified imputation use the observed variable.
-- C: Under MAR, complete-case analysis is biased because the reached patients differ from the rest.
-- D: The observed data cannot settle the mechanism, so assumptions are varied.
-- E: A missingness indicator is a column that records which values were missing; it does not make the mechanism identifiable.
-
-**Source:** Complete-case analysis, inverse probability weighting, sensitivity analysis, missingness indicator
 
 ## MA-4.7
 

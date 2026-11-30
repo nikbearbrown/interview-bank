@@ -104,13 +104,13 @@
 - [ ] D. Demographic parity asks for equal positive-prediction rates across groups.
 - [ ] E. Equalized odds asks for equal true positive rates and equal false positive rates across groups.
 
-**13.** A team must treat a numeric predictor with 15% blank values before fitting a regression. They are comparing complete-case analysis, mean filling and multiple imputation. Check each statement that is true.  *(5 points)*
+**13.** A satisfaction survey appears as a pop-up inside a mobile app after a purchase, and the form cannot be submitted unless the questions are answered. The resulting file has 12,000 responses and no empty cells. The company wants to describe the satisfaction of its whole customer base, which includes web-only customers and people who abandoned a purchase. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Under MNAR, multiple imputation corrects bias without further assumptions.
-- [ ] B. Multiple imputation assumes MAR given the variables in the imputation model.
-- [ ] C. Complete-case analysis is also called listwise deletion.
-- [ ] D. Mean filling assumes MCAR.
-- [ ] E. Sensitivity analysis reports how results change under alternative assumptions about the missing values.
+- [ ] A. Having no empty cells shows that the sample covers the whole customer base.
+- [ ] B. Customers who use the website and not the app, so did not see the pop-up are a coverage gap, since they had no chance to respond.
+- [ ] C. Respondents who answer some questions and skip others are an example of unit nonresponse.
+- [ ] D. Customers who saw the pop-up but chose not to submit are unit nonresponse, which biases the average when the choice relates to satisfaction.
+- [ ] E. Making the questions mandatory removes selection bias.
 
 **14.** A report says "p = 0.03, so there is a 3% chance the null hypothesis is true." Check each statement that is true.  *(5 points)*
 

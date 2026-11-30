@@ -88,13 +88,13 @@
 - [ ] D. An equivalence test is the tool for supporting the claim of "no meaningful effect".
 - [ ] E. A non-significant result does not show the null hypothesis is true: absence of evidence differs from evidence of absence.
 
-**11.** Income is missing more often for people with high income, and a reviewer asks for the exact missingness type. Check each statement that is true.  *(5 points)*
+**11.** A team inner-joins a table of support tickets to a customer table on customer_id. Tickets from one region carry a legacy identifier format, so a large share of them find no match and vanish from the result, while other regions lose few rows. A missing-value report on the joined table shows zero blanks. Check each statement that is true.  *(5 points)*
 
-- [ ] A. MCAR means the chance of a value being missing is unrelated to observed and unobserved values.
-- [ ] B. MAR means missingness depends on observed variables but not on the missing value once they are accounted for.
-- [ ] C. This pattern is MNAR, missing not at random.
-- [ ] D. Older respondents skipping a question, with age recorded, is MNAR.
-- [ ] E. Dropping incomplete rows is unbiased under MNAR.
+- [ ] A. Tickets dropped by an inner join appear as blank cells, so a missing-value report flags them.
+- [ ] B. Comparing the row count before and after the join, ideally within each region, is row reconciliation.
+- [ ] C. A small overall loss rate shows that the dropped rows are spread evenly across regions.
+- [ ] D. A left join would keep the unmatched tickets and show blanks in the customer columns.
+- [ ] E. Losing rows to a legacy identifier format is an example of random measurement error in the remaining cells.
 
 **12.** A model says it is 90% confident on a set of cases and is right on 65% of them. Check each statement that is true.  *(5 points)*
 
@@ -102,7 +102,7 @@
 - [ ] B. Overconfidence means stated confidence exceeds observed accuracy.
 - [ ] C. Raising AUC repairs overconfidence.
 - [ ] D. The model is underconfident.
-- [ ] E. Expected calibration error is a ranking metric like AUC.
+- [ ] E. Calibration is a ranking property, like AUC.
 
 **13.** A model that was well calibrated on its validation set is deployed on shifted data. Check each statement that is true.  *(5 points)*
 
@@ -130,7 +130,7 @@
 
 **16.** A column has 10 rows; five values are observed and five are missing. An analyst fills each blank with the observed mean and treats the 10 rows as real data. Which statements use the terms correctly? Check each statement that is true.  *(5 points)*
 
-- [ ] A. Mean imputation removes the bias when missingness is MNAR.
+- [ ] A. Mean imputation removes the bias when values are missing because of what they are.
 - [ ] B. Median imputation preserves the original variance.
 - [ ] C. Mean imputation leaves the sample mean unchanged and shrinks the sample variance.
 - [ ] D. Multiple imputation fills each blank once with the single best guess.

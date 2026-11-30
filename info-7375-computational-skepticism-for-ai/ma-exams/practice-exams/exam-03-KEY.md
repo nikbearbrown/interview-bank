@@ -4,21 +4,21 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 ---
 
-**1.** A survey records age for each respondent and asks for income, which some respondents leave blank. Which statements use the missingness terms correctly? Check each statement that is true.  *(5 points)*
+**1.** A pipeline validates a merged patient table against a schema: age is an integer from 0 to 120, weight is a number from 20 to 400, and the two date columns are dates. Every row passes. One hospital records weight in kilograms and another in pounds, and the table has no unit column. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Missing not at random (MNAR) means missingness depends on the unobserved value itself, such as higher earners skipping because of income.
-- [ ] B. Whether income is missing not at random can be confirmed from the observed values alone.
-- [ ] C. Higher earners skipping the income question because of their income is missing at random.
-- [ ] D. Missing completely at random (MCAR) means missingness is unrelated to the observed variables and to the unobserved values.
-- [ ] E. Missing at random (MAR) means missingness depends on observed variables, such as older respondents skipping more often, and not on the missing value itself.
+- [ ] A. Passing schema validation shows validity, conformity to declared formats and ranges, not correctness.
+- [ ] B. A discharge date earlier than the admission date passes a date type check yet fails a cross-field rule.
+- [ ] C. A range check from 20 to 400 tests whether the kilogram and pound sources are consistent.
+- [ ] D. Adding a unit column validated against a list of allowed units makes the mismatch visible.
+- [ ] E. Plotting the weight distribution by hospital would show one source shifted by a factor of about 2.2.
 
-**Key:** A=T B=F C=F D=T E=T  |  `MA-4.1`  |  *4. Exploratory data analysis, data quality and missing data*  |  source: MCAR, MAR, MNAR
+**Key:** A=T B=T C=F D=T E=T  |  `MA-ch03.14`  |  *None*  |  source: Validity, correctness and cross-field rules
 
-- A (true): The reason for the gap is the very value that is absent.
-- B (false): The observed data cannot reveal dependence on unobserved values; it takes outside knowledge or assumptions.
-- C (false): Missingness driven by the value itself is MNAR, not MAR.
-- D (true): MCAR is the least problematic missingness mechanism.
-- E (true): Conditioning on the observed variable removes the dependence.
+- A (true): Validity concerns conformity to declared rules, while correctness concerns agreement with what actually happened.
+- B (true): A type check looks at one value, and a cross-field rule checks a relationship between columns.
+- C (false): A range check tests individual plausibility, not consistency of units between sources.
+- D (true): Making the unit an explicit, validated field turns an implicit assumption into a testable one.
+- E (true): A per-source comparison exposes a systematic shift that a pooled distribution can hide.
 
 **2.** A user prompts an AI: "The model got worse because the data changed." Choose the rewrites that use exact terms. Check each statement that is true.  *(5 points)*
 

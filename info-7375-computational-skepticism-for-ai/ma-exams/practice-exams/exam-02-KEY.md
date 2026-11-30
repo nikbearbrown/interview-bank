@@ -38,7 +38,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 **3.** An analyst prompts: "Tell me how accurate and how confident the model's 70% scores are." Choose the rewrites that use exact terms. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Report discrimination as AUC and calibration as expected calibration error, as separate quantities.
+- [ ] A. Report discrimination and calibration as separate quantities.
 - [ ] B. Use the word accuracy for the share of predictions that are correct.
 - [ ] C. Report AUC to show the scores are calibrated.
 - [ ] D. Call the bootstrap interval for accuracy a posterior.
@@ -116,21 +116,21 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 - D (true): A calibrated 90 percent confidence is right about 90 percent of the time.
 - E (false): That model is overconfident, so it is poorly calibrated.
 
-**8.** Match each situation to a missingness type. Check each statement that is true.  *(5 points)*
+**8.** A patient table stores age as an integer and uses -999 for unknown age. A type check confirms the column is integer, and no range check was written. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Respondents with low recorded education skip an income question more often, which is MAR.
-- [ ] B. Imputing the column mean is a test that distinguishes MNAR from MAR.
-- [ ] C. MCAR means missingness depends on the value that is missing.
-- [ ] D. A sensor drops readings at random because of power glitches unrelated to the readings, which is MCAR.
-- [ ] E. Patients with the worst symptoms miss follow-up so their symptom score is missing, which is MAR.
+- [ ] A. A type check on the age column detects the placeholder, because -999 is not a valid age.
+- [ ] B. A value such as -999 that stands in for unknown is a sentinel value.
+- [ ] C. A range check for plausible ages flags the sentinel.
+- [ ] D. Replacing -999 with 0 gives a defensible estimate of average age, since 0 is an integer.
+- [ ] E. A sentinel is a random data-entry error and is found by a duplicate check.
 
-**Key:** A=T B=F C=F D=T E=F  |  `MA-jargon.19`  |  *Jargon test: data validation and provenance*  |  source: Missingness situations
+**Key:** A=F B=T C=T D=F E=F  |  `MA-ch03.13`  |  *None*  |  source: Sentinel values and range checks
 
-- A (true): Missingness depends on a recorded variable.
-- B (false): Imputation is a repair, not a diagnostic of the mechanism.
-- C (false): That describes MNAR.
-- D (true): Unrelated causes give missing completely at random.
-- E (false): Missingness depends on the unobserved score, so it is MNAR.
+- A (false): -999 is a valid integer, so a type check passes it.
+- B (true): A sentinel is a special value written into a column to mean missing or unknown.
+- C (true): A range check tests plausibility of values and exposes an impossible age.
+- D (false): Zero is also an invalid age here; the sentinel should be recoded as a true missing value before computing statistics.
+- E (false): A sentinel is a deliberate placeholder rather than a random error, and duplicate checks do not target it.
 
 **9.** A face-matching system searches a database of 2,000,000 people. It declares a match for a person who is not the source with probability 1 in 10,000. A prosecutor says: "The chance this match is a coincidence is 1 in 10,000, so there is a 99.99% chance he is the source." Which statements are correct? Check each statement that is true.  *(5 points)*
 

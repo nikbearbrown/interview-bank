@@ -196,21 +196,21 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 - D (true): It compares selection rates.
 - E (true): It matches both error-related rates.
 
-**13.** A team must treat a numeric predictor with 15% blank values before fitting a regression. They are comparing complete-case analysis, mean filling and multiple imputation. Check each statement that is true.  *(5 points)*
+**13.** A satisfaction survey appears as a pop-up inside a mobile app after a purchase, and the form cannot be submitted unless the questions are answered. The resulting file has 12,000 responses and no empty cells. The company wants to describe the satisfaction of its whole customer base, which includes web-only customers and people who abandoned a purchase. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Under MNAR, multiple imputation corrects bias without further assumptions.
-- [ ] B. Multiple imputation assumes MAR given the variables in the imputation model.
-- [ ] C. Complete-case analysis is also called listwise deletion.
-- [ ] D. Mean filling assumes MCAR.
-- [ ] E. Sensitivity analysis reports how results change under alternative assumptions about the missing values.
+- [ ] A. Having no empty cells shows that the sample covers the whole customer base.
+- [ ] B. Customers who use the website and not the app, so did not see the pop-up are a coverage gap, since they had no chance to respond.
+- [ ] C. Respondents who answer some questions and skip others are an example of unit nonresponse.
+- [ ] D. Customers who saw the pop-up but chose not to submit are unit nonresponse, which biases the average when the choice relates to satisfaction.
+- [ ] E. Making the questions mandatory removes selection bias.
 
-**Key:** A=F B=T C=T D=T E=T  |  `MA-ch03.35`  |  *None*  |  source: Choosing among missing-data treatments
+**Key:** A=F B=T C=F D=T E=F  |  `MA-ch03.4`  |  *None*  |  source: Coverage, unit and item nonresponse
 
-- A (false): MNAR calls for explicit modeling of the missingness or sensitivity analysis, not a method that assumes MAR.
-- B (true): Multiple imputation draws plausible values conditional on the observed variables in the model.
-- C (true): Listwise deletion removes any row with a blank, which is the complete-case approach.
-- D (true): Mean filling treats missing values as typical of the observed ones, which holds under MCAR.
-- E (true): Sensitivity analysis shows how much conclusions depend on an untestable assumption.
+- A (false): Completeness of recorded cells is a different property from coverage of the intended population.
+- B (true): Coverage error arises when part of the target population is missing from the frame.
+- C (false): Skipping some questions is item nonresponse; unit nonresponse is a sampled person who gives no response at all.
+- D (true): Nonresponse that depends on the outcome produces nonresponse bias in the observed average.
+- E (false): Mandatory fields control item nonresponse, not who sees the form or who submits it.
 
 **14.** A report says "p = 0.03, so there is a 3% chance the null hypothesis is true." Check each statement that is true.  *(5 points)*
 

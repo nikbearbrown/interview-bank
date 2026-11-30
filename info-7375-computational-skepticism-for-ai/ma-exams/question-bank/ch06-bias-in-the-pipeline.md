@@ -206,7 +206,7 @@ An auditor tests 20 independent subgroups for an error-rate gap at the 5% signif
 - [ ] B. A non-significant result in a small subgroup shows the model performs equally well there.
 - [ ] C. A Bonferroni correction multiplies the significance level by the number of tests.
 - [ ] D. The 5% significance level applies to the group of 20 tests taken together.
-- [ ] E. Testing many subgroups raises the family-wise error rate, the chance of at least one false positive.
+- [ ] E. Testing many subgroups raises the chance of at least one false positive.
 
 **Key:** A=T B=F C=F D=F E=T
 
@@ -216,7 +216,7 @@ An auditor tests 20 independent subgroups for an error-rate gap at the 5% signif
 - B: A null result may reflect low power rather than equality.
 - C: It divides the significance level by the number of tests.
 - D: The level is set per test, so the combined false-positive chance is much higher.
-- E: The per-test rate applies to a single test, and errors accumulate across a family.
+- E: The per-test rate applies to a single test, and errors accumulate across the tests.
 
 **Source:** Multiple comparisons and p-hacking
 

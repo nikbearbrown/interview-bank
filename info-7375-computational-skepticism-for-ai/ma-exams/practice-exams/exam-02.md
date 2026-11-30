@@ -26,7 +26,7 @@
 
 **3.** An analyst prompts: "Tell me how accurate and how confident the model's 70% scores are." Choose the rewrites that use exact terms. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Report discrimination as AUC and calibration as expected calibration error, as separate quantities.
+- [ ] A. Report discrimination and calibration as separate quantities.
 - [ ] B. Use the word accuracy for the share of predictions that are correct.
 - [ ] C. Report AUC to show the scores are calibrated.
 - [ ] D. Call the bootstrap interval for accuracy a posterior.
@@ -64,13 +64,13 @@
 - [ ] D. Calibration is the match between stated confidence and the observed frequency of being correct.
 - [ ] E. If 90 percent confident predictions are right 70 percent of the time, the model is well calibrated.
 
-**8.** Match each situation to a missingness type. Check each statement that is true.  *(5 points)*
+**8.** A patient table stores age as an integer and uses -999 for unknown age. A type check confirms the column is integer, and no range check was written. Check each statement that is true.  *(5 points)*
 
-- [ ] A. Respondents with low recorded education skip an income question more often, which is MAR.
-- [ ] B. Imputing the column mean is a test that distinguishes MNAR from MAR.
-- [ ] C. MCAR means missingness depends on the value that is missing.
-- [ ] D. A sensor drops readings at random because of power glitches unrelated to the readings, which is MCAR.
-- [ ] E. Patients with the worst symptoms miss follow-up so their symptom score is missing, which is MAR.
+- [ ] A. A type check on the age column detects the placeholder, because -999 is not a valid age.
+- [ ] B. A value such as -999 that stands in for unknown is a sentinel value.
+- [ ] C. A range check for plausible ages flags the sentinel.
+- [ ] D. Replacing -999 with 0 gives a defensible estimate of average age, since 0 is an integer.
+- [ ] E. A sentinel is a random data-entry error and is found by a duplicate check.
 
 **9.** A face-matching system searches a database of 2,000,000 people. It declares a match for a person who is not the source with probability 1 in 10,000. A prosecutor says: "The chance this match is a coincidence is 1 in 10,000, so there is a 99.99% chance he is the source." Which statements are correct? Check each statement that is true.  *(5 points)*
 

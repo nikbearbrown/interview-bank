@@ -28,7 +28,7 @@
 
 - [ ] A. A preregistered hypothesis is one chosen after the data have been examined.
 - [ ] B. The raw p-value of a selected best result understates how easily chance produces such a result.
-- [ ] C. The Holm procedure controls the family-wise error rate and is less conservative than the Bonferroni correction.
+- [ ] C. A correction for multiple comparisons makes the threshold for each test stricter.
 - [ ] D. A Bonferroni-adjusted p-value is the raw p-value divided by the number of tests.
 - [ ] E. Picking the best of many variants after seeing the data is exploratory; testing the winner once on fresh held-out data with a pre-specified hypothesis is confirmatory.
 
@@ -90,7 +90,7 @@
 
 **11.** A group screens 200 independent hypotheses, 20 of them true effects, using significance level 0.05 and power 0.80. Which statements use the terms correctly? Check each statement that is true.  *(5 points)*
 
-- [ ] A. The false discovery rate among significant results depends on the base rate of true effects, so alpha alone does not set it.
+- [ ] A. The share of significant results that are false depends on the base rate of true effects, so alpha alone does not set it.
 - [ ] B. Power is 1 minus the Type II error rate, the probability of detecting an effect that is real.
 - [ ] C. A significance level of 0.05 means that 95% of significant findings are real effects.
 - [ ] D. The significance level is the Type I error rate: the probability of rejecting a null hypothesis that is true.
