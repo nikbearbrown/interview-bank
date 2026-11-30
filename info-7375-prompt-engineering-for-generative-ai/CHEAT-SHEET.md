@@ -2,7 +2,7 @@
 
 **Status: DRAFT v0.3, 2026-11-16, for TA review.** v0.3 adds items 45 to 50 and extends items 1, 3, 4, 8, 17 and 38 from the instructor's 2026-11-16 exam notes (v0.2 added items 30 to 44). Written by Claude from the instructor's notes and the question bank. **The instructor has not signed it off.** Statements that rest on general knowledge, not on a source that was read, are marked *(not checked)*.
 
-Term list: see the [jargon glossary](/Users/bear/Documents/CoWork/bear-textbooks/books/interview-bank/info-7375-prompt-engineering-for-generative-ai/GLOSSARY-jargon-midterm.md).
+What is on the exam: see the course's [exam page](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/fall-2026-exam/WHAT-IS-ON-THE-EXAM.md). Term list: see the [jargon glossary](GLOSSARY-jargon-midterm.md).
 
 ## Executive summary
 
