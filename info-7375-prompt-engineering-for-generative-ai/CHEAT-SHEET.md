@@ -1,6 +1,6 @@
 # INFO 7375 Prompt Engineering: exam cheat sheet
 
-**Status: DRAFT v0.4, 2026-11-30, for TA review.** v0.4 adds Part H, items 51 to 56, and extends items 12 and 46 from the instructor's 2026-11-18 exam notes (v0.3 added items 45 to 50; v0.2 added items 30 to 44). Written by Claude from the instructor's notes and the question bank. **The instructor has not signed it off.** Statements that rest on general knowledge, not on a source that was read, are marked *(not checked)*.
+**Status: DRAFT v0.5, 2026-11-30, for TA review.** v0.5 lays out the agentic loop step by step (item 8) and lists the patterns in each of the three classes (item 56). v0.4 adds Part H, items 51 to 56, and extends items 12 and 46 from the instructor's 2026-11-18 exam notes (v0.3 added items 45 to 50; v0.2 added items 30 to 44). Written by Claude from the instructor's notes and the question bank. **The instructor has not signed it off.** Statements that rest on general knowledge, not on a source that was read, are marked *(not checked)*.
 
 What is on the exam: see the course's [exam page](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/fall-2026-exam/WHAT-IS-ON-THE-EXAM.md). Term list: see the [jargon glossary](GLOSSARY-jargon-midterm.md). Agentic patterns: see the course's [agentic-patterns folder](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/tree/main/agentic-patterns).
 
@@ -12,7 +12,7 @@ What is on the exam: see the course's [exam page](https://github.com/nikbearbrow
 
 **Your own sheet.** In the exam you may use a cheat sheet you write yourself. This sheet is a study aid for making it, not the sheet you bring in.
 
-**Not on the exam.** The A2A (agent-to-agent) protocol; delegating work to another agent is still on it (items 17 and 55). The 20 individual agentic patterns; what a pattern is and the three classes are on it (item 56).
+**Not on the exam.** The A2A (agent-to-agent) protocol; delegating work to another agent is still on it (items 17 and 55). Defining each individual agentic pattern; what a pattern is, the three classes and recognizing the class are on it (item 56 lists the patterns as examples).
 
 **What the exam asks.** Multiple-answer questions: each statement is true or false on its own. A statement is not false just because it sounds strong; decide whether it is true. The scoring rule is the instructor's to confirm. From the instructor's 2026-11-18 notes: MCP gets at least one multiple-answer question and at least one case (items 13 to 16); what the AI should do and what the human should do is a big part of the exam, including the cases (items 6 and 49); one multiple-answer question asks what a skill is (item 47); and agentic patterns are asked at the level of the three classes, not each pattern (item 56).
 
@@ -34,7 +34,9 @@ What is on the exam: see the course's [exam page](https://github.com/nikbearbrow
 - Have your own plan first, then ask the agent for its plan, and compare.
 - Self-attention learns context; positional encoding adds order; an embedding captures meaning from use.
 - Format validity is not factual validity: a green check shows the shape passed.
-- An agent loop is a model proposing and a controller acting, observing and feeding back.
+- The agentic loop: the model proposes one action; the program around it runs the action and records the result; the result goes back to the model; repeat until an exit (finished, nothing more to propose, or budget spent).
+- A stopped loop is not a right answer: the controller ends the run, and only a check a person designed closes the task.
+- An agentic pattern is a rule for which steps run and what decides the next one. Three classes: the code decides (workflow), the model decides (reasoning), a check decides (loop).
 - Evidence is something you can confirm without asking the producer. A receipt the agent hands back is still its claim.
 - You sign it, you own it. Using AI to work faster is fine; once you let it decide and you sign, the result is yours, not the AI's.
 - An agent's account of itself is not a record. The agent sees only its context; you see only the trace you kept.
@@ -85,7 +87,24 @@ Practice: foundations MA-10.1 to MA-10.3, ES-10.1, ES-10.2
 
 ## Part C: Agents and verification
 
-**8. The agent loop.** **An agent is a language model in a loop that can act:** it proposes an action, a program runs it, and the result comes back, until a stop. A policy (the model) proposes the next action; a controller (the program around it) runs it, observes the result and feeds it back; the loop repeats until a stop. A system that can search, read files or run code is acting; one that only returns text is not, even with the same model. There is more than one agent loop, so when one is described, read its steps: who proposes, who runs, what comes back to the model, who holds the stop, the unit of the budget, and the exits. In some loops the result is fed back to the model; in others it is only recorded. "Finished" means the loop returned, not that the answer is right.
+**8. The agentic loop.** An agent is a language model in a loop that can act. The agentic loop is that loop. One turn has four steps:
+
+1. **Propose.** The model reads its context and proposes one next action: a tool call with its arguments, or "finish" with an answer. The model only asks; it runs nothing. (The chapter calls whatever proposes the *policy*.)
+2. **Run.** The program around the model checks that the action is allowed and runs it. (The chapter calls this program the *controller*; common usage also says *harness*.)
+3. **Observe and record.** The result of the action, the *observation*, is written to the *trace*: the turn, the action and what came back.
+4. **Feed back and repeat.** The observation goes back into the model's context, and the model proposes again.
+
+The loop repeats until an **exit**. Every exit is a decision someone wrote down before the run:
+
+| Exit | What it records | What it does not show |
+|---|---|---|
+| Finished | A finish action arrived, carrying whatever answer it carried | That the answer follows from anything observed, or that the task is done |
+| Incomplete | The model had no next action before the budget was spent | That the task is done, or that it is impossible |
+| Budget exhausted | Every turn that was allowed has been used | That the work was finished, or that the model had nothing more to propose |
+
+Three jobs stay separate: something **proposes** (the model); something **runs, records and stops** (the controller); and someone else **judges** whether the result is right (a person, or a check a person designed). So "done" hides two different stops: the controller ends the *run*, and only the check closes the *task*. A stopped loop is not a right answer.
+
+Also know: the unit of the budget (turns, tool calls, tokens or time are different limits); activity is not progress, because a longer trace is only more recorded activity; and a loop earns its place only when the next action depends on what the last one found, so ask first whether the task needs a loop at all. There is more than one agent loop, so when one is described, read its steps: who proposes, who runs, what comes back to the model (in some loops the result is fed back, in others it is only recorded), who holds the stop, the unit of the budget, and the exits. A system that can search, read files or run code is acting; one that only returns text is not, even with the same model.
 Go to: [chapter 4](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/chapters/04-the-agent-loop.md), [chapter 11](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/chapters/11-tool-use-and-verification.md)
 Practice: foundations MA-11.1, MA-11.2, ES-11.1; ch04
 
@@ -287,7 +306,51 @@ Practice: none yet
 Go to: [chapter 12](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/chapters/12-memory-and-multiple-agents.md); items 10 and 17
 Practice: none yet
 
-**56. Agentic patterns: the idea and the three classes.** *(The 20 individual patterns are not on the exam.)* An agentic pattern is a reusable structure for organizing an agent's work: which steps run, in what order, who or what picks the next one, and what checks the result. It is a rule for which operations run and what triggers the next one, not a prompt template. The three classes, by who picks the next step: **workflow patterns** (code decides: the steps and their order are fixed in code, and a model does some of them); **reasoning patterns** (the model decides: how it orders its own thinking and tool use); and **loop patterns, or loop checks** (a check decides: repeat a step until a real check passes, then stop). Be able to look at a system and say which class it is. The agentic loop itself is item 8.
+**56. Agentic patterns: the idea, the three classes and the patterns in each.** *(On the exam: what a pattern is, the three classes, and telling which class a system belongs to. The individual patterns are listed so you can recognize the classes; the instructor's 2026-11-18 call is that you will not be asked to define each one.)* An agentic pattern is a reusable structure for an agent's work: which steps run, in what order, and what decides the next one. It is a rule about the steps, not a prompt template. Every pattern sits on top of the agentic loop (item 8), and the patterns fall into three classes. The classes are three answers to one question: **who or what decides the next step?**
+
+| Class | What decides the next step | Good at | Weak at |
+|---|---|---|---|
+| **Workflow patterns** | The code. The steps and their order are fixed in code; a model may do some of the steps but never chooses them | Predictable, cheap to run, easy to test step by step | Handles only the cases its builder planned for |
+| **Reasoning patterns** | The model. Each time round the loop it reads what it has and picks the next step or tool | Can change course when a result surprises it | Harder to predict and to test; every result it reads uses up context |
+| **Loop patterns (loop checks)** | A check. A step repeats until a real check passes, then stops | Keeps a long run honest: the work is not done until the check says so | Fails when the check cannot fail, or when the maker is also the checker |
+
+**The five workflow patterns** (from Anthropic's "Building effective agents"):
+
+| Pattern | What it does | Use it when |
+|---|---|---|
+| Prompt chaining | Fixed steps; each step's output feeds the next, with checks between | The task splits cleanly into known steps |
+| Routing | Sort the input, then send it down a specialized path | Different kinds of input need different handling |
+| Parallelization | Run pieces at once: split the work, or ask several times and vote | The pieces are independent, or one answer is not trustworthy enough |
+| Orchestrator-workers | One model breaks the task up, hands the pieces to workers and combines the results | You cannot know the subtasks in advance |
+| Evaluator-optimizer | One model drafts, another judges against criteria, repeat | There is a clear standard to judge against |
+
+**The five reasoning patterns** (from *Design of Agentic Systems*, chapter 3):
+
+| Pattern | How it runs | Typical failure |
+|---|---|---|
+| ReAct | Think, act with a tool, observe, think again | The context fills up on long tasks |
+| Plan-and-Execute | Write the whole plan, then carry it out | Keeps following a plan that has gone stale |
+| ReWOO | Plan every tool call first, then run them all at once | Cannot change course when a result surprises it |
+| Reflection | Do the work, grade it against a rubric, revise | Grades itself too kindly, unless the rubric can be checked from outside |
+| Tree-of-Thoughts | Try several lines of reasoning, score them, prune | Cost grows fast with every branch |
+
+**The loop patterns** (the instructor's grouping of the Forward Future Loop Library). A loop is a prompt, plus a real check, plus a stop rule:
+
+| Pattern | Shape | Fails when |
+|---|---|---|
+| Measure, change one thing | Baseline, one change, re-measure, keep only if better | The benchmark shifts between runs |
+| Burn down a worklist | Scan, fix the top item, rerun the same scan | The agent "wins" by hiding findings or narrowing the scan |
+| Change with proof | Reproduce the problem, make the smallest change, attach proof | The only proof is the agent saying so |
+| Maker is not the checker | One builds; a different reviewer checks against fixed criteria | The reviewer is the same model in a different prompt |
+| Evidence ledger | Every claim gets evidence for and against, then a verdict | Missing evidence is treated as disproof |
+| Replay until clean | Rerun from a truly clean start until it passes | Leftover state makes it look fine |
+| Plan before building | Question the plan until independent readers would build the same thing | Requirements are invented to force agreement |
+| Standing watch | On a schedule: look, do one bounded thing or nothing, leave a record | It has more authority than intended |
+| Audit, gate and handoff | Inspect read-only, give a verdict with evidence, hand control to a person | A "go" is read as permission to act |
+
+(A tenth group, controlled experiments, is for studying agents, not for doing work.)
+
+Three rules hold across all of them: start with the simplest design that works (one model call, then a workflow, then an agent); using a model does not make something an agent, because a workflow can call a model at every step and the code still decides what happens next; and every loop needs a check that can fail, run by someone other than the maker.
 Go to: the course's [agentic-patterns folder](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/tree/main/agentic-patterns): start with `three-classes.html`, then the one-page `CRITICAL-PATTERNS.md`
 Practice: none yet
 
@@ -312,3 +375,4 @@ Practice: none yet
 | 2026-11-09 | Claude | v0.2 from the instructor's class notes: added items 30 to 44 (observability and the trace, provenance, stop conditions, cost versus risk, harness, chain of thought, fluency trap, baseline, prompt versus system prompt, tools, sandboxes, plausibility, latency, instruction files, verification and validation); extended items 6, 8, 10, 11 and 25; three new lines in the ten-second version; item 21 gained a plain definition of optimization and item 24 the learning-rate trade-off; not reviewed by anyone yet |
 | 2026-11-16 | Claude | v0.3 from the instructor's 2026-11-16 exam notes: added Part G, items 45 to 50 (effort, context, skills, exact work to scripts and tools, your plan first then the agent's plan, results you can verify); extended items 1 (token not word), 3 ("in parallel" in the book's sense), 4 (softmax: T as a parameter, shares, never one token, subtracting the maximum), 8 (one-line agent definition), 17 (retitled; A2A off the exam) and 38 (who writes the system prompt); four new lines in the ten-second version; noted that students write their own exam sheet. Not reviewed by anyone yet |
 | 2026-11-30 | Claude | v0.4 from the instructor's 2026-11-18 exam notes: added Part H, items 51 to 56 (skill or script; sub-agents and how a tool, a skill, a sub-agent and MCP differ; system prompt or skill; workflow versus agent; delegating to sub-agents, with the delegation contract and fan-out, fan-in; agentic patterns and the three classes); extended items 12 (how retrieval gets the wrong fact) and 46 (a sub-agent has its own context); four new lines in the ten-second version; the exam rules on MCP, the human and AI split, skills and patterns. The edits first made on 2026-11-18 were never pushed and that copy was lost, so this version was rewritten from the notes. Not reviewed by anyone yet |
+| 2026-11-30 | Claude | v0.5 at the instructor's request ("lay out the agentic loop more precisely ... and agentic patterns more precisely. What are those patterns?"): item 8 rewritten as the four steps of one turn, the three exits, the three separate jobs and the two stops, from chapter 4; item 56 rewritten with what decides the next step in each class, each class's strengths and weaknesses, and the patterns in each class, from the course's agentic-patterns folder; the ten-second line on the loop replaced by three lines. Not reviewed by anyone yet |
