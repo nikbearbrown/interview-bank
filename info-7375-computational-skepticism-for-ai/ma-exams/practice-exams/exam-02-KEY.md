@@ -42,7 +42,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 - [ ] B. Use the word accuracy for the share of predictions that are correct.
 - [ ] C. Report AUC to show the scores are calibrated.
 - [ ] D. Call the bootstrap interval for accuracy a posterior.
-- [ ] E. Report calibration of the predicted probabilities with a reliability diagram.
+- [ ] E. Report calibration of the predicted probabilities: among cases scored 70%, the share that turn out positive.
 
 **Key:** A=T B=T C=F D=F E=T  |  `MA-jargon.12`  |  *Jargon test: probability and confidence*  |  source: Rewrite a vague probability prompt
 
@@ -263,15 +263,15 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 **17.** Four requests are sent to an analyst: why was this one applicant denied; which inputs matter most across the whole portfolio; what does the average effect of income look like across many rows; and does the answer for one applicant match the portfolio ranking. Check each statement that is true.  *(5 points)*
 
 - [ ] A. Asking which inputs matter most across the whole portfolio asks for a global explanation.
-- [ ] B. A single-prediction attribution is a global explanation.
+- [ ] B. A global explanation describes the model's behaviour for one chosen case.
 - [ ] C. A local explanation for one case is guaranteed to match the global ranking of inputs.
 - [ ] D. Asking why one applicant was denied asks for a local explanation.
-- [ ] E. A partial dependence plot averaged over many rows is a local explanation.
+- [ ] E. The average effect of income across many rows is a local explanation.
 
 **Key:** A=T B=F C=F D=T E=F  |  `MA-jargon.43`  |  *Jargon test: explainability*  |  source: Local vs global explanation
 
 - A (true): A global explanation describes behaviour in aggregate.
-- B (false): An attribution for one prediction is local.
+- B (false): A global explanation describes behaviour in aggregate; one case is local.
 - C (false): Local and global explanations can disagree, since one case need not resemble the average.
 - D (true): A local explanation covers a single prediction.
 - E (false): Averaging over many rows gives a global view of an input's effect.

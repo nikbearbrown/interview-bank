@@ -5,7 +5,7 @@
     "points": 5,
     "rule": "Five statements, each true or false, 1 point each. The student checks the statements they believe are true. A statement scores 1 point if it is checked and true, or unchecked and false; otherwise 0."
   },
-  "count": 480,
+  "count": 445,
   "chapters": {
     "foundations": "Foundations (probability and statistics for skeptics)",
     "1": "Chapter 1: The skeptic's toolkit",
@@ -4512,48 +4512,6 @@
       ]
     },
     {
-      "id": "MA-ch02.31",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 2,
-      "group": "chapter",
-      "section": null,
-      "source": "Reliability diagram and overconfidence",
-      "stem": "A reliability diagram shows four bins as pairs (mean predicted probability, observed fraction of positives): (0.15, 0.22), (0.45, 0.47), (0.75, 0.62), (0.95, 0.80). Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "A reliability diagram plots observed frequency against mean predicted probability by bin.",
-          "correct": true,
-          "explanation": "A calibrated model lies near the diagonal."
-        },
-        {
-          "label": "B",
-          "text": "A point above the diagonal at low predicted probability shows the model understates risk in that bin.",
-          "correct": true,
-          "explanation": "Events occur more often than predicted."
-        },
-        {
-          "label": "C",
-          "text": "A curve that rises with predicted probability establishes that the model is calibrated.",
-          "correct": false,
-          "explanation": "A rising curve shows sensible ranking; calibration needs points near the diagonal."
-        },
-        {
-          "label": "D",
-          "text": "Points below the diagonal at high predicted probability indicate overconfidence.",
-          "correct": true,
-          "explanation": "Stated probabilities exceed observed frequencies there."
-        },
-        {
-          "label": "E",
-          "text": "Small bins give noisy observed frequencies, so bin counts or intervals belong alongside the points.",
-          "correct": true,
-          "explanation": "Sampling noise grows as the number of cases per bin falls."
-        }
-      ]
-    },
-    {
       "id": "MA-ch02.32",
       "type": "multiple-answer",
       "points": 5,
@@ -5268,48 +5226,6 @@
       ]
     },
     {
-      "id": "MA-ch03.7",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 3,
-      "group": "chapter",
-      "section": null,
-      "source": "Collider bias and Berkson's paradox",
-      "stem": "In a city, diseases A and B are independent of each other. A hospital admits people who have A or B (or both) and a small share of people who have neither. An analyst studies how A and B are related using only the hospital's admission records and finds a negative association. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Admission is a confounder of diseases A and B.",
-          "correct": false,
-          "explanation": "A confounder is a common cause of two variables; admission is caused by them, not a cause of them."
-        },
-        {
-          "label": "B",
-          "text": "Admission is a collider, a common effect of A and B.",
-          "correct": true,
-          "explanation": "A collider is a variable influenced by two or more other variables."
-        },
-        {
-          "label": "C",
-          "text": "Analyzing just the admitted patients conditions on the collider and can create a spurious association, an example of Berkson's paradox.",
-          "correct": true,
-          "explanation": "Conditioning on a collider opens a non-causal path between its causes, which is the mechanism of Berkson's paradox."
-        },
-        {
-          "label": "D",
-          "text": "Adjusting for age and sex in a regression on the admission records removes the artifact.",
-          "correct": false,
-          "explanation": "Unrelated covariates do not undo the selection, which depends on A and B themselves."
-        },
-        {
-          "label": "E",
-          "text": "In the full population the association is absent, so the pattern in the admission records is an artifact of how patients enter the data.",
-          "correct": true,
-          "explanation": "A spurious association is one that appears in the analyzed data but not in the population it is meant to describe."
-        }
-      ]
-    },
-    {
       "id": "MA-ch03.8",
       "type": "multiple-answer",
       "points": 5,
@@ -5684,48 +5600,6 @@
           "text": "Grain refers to the number of columns in a table.",
           "correct": false,
           "explanation": "Grain is the level of detail a row represents, such as one row per visit."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch03.17",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 3,
-      "group": "chapter",
-      "section": null,
-      "source": "Inter-annotator agreement and Cohen's kappa",
-      "stem": "Two annotators independently label the same items as toxic or not toxic, and the team computes agreement between them. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Observed agreement is the share of items given the same label by both annotators.",
-          "correct": true,
-          "explanation": "Observed agreement is a raw proportion of matching labels."
-        },
-        {
-          "label": "B",
-          "text": "Cohen's kappa adjusts observed agreement for agreement expected by chance.",
-          "correct": true,
-          "explanation": "Kappa measures agreement beyond what chance would produce."
-        },
-        {
-          "label": "C",
-          "text": "Kappa is usually higher than observed agreement because it adds credit for chance agreement.",
-          "correct": false,
-          "explanation": "Kappa subtracts chance agreement, so it is lower than raw agreement."
-        },
-        {
-          "label": "D",
-          "text": "Disagreement between annotators establishes that the labeling guideline is flawed.",
-          "correct": false,
-          "explanation": "Disagreement can also come from ambiguous items, annotator error or legitimate differences in judgment."
-        },
-        {
-          "label": "E",
-          "text": "Chance agreement depends on how often each annotator uses each label.",
-          "correct": true,
-          "explanation": "Expected agreement is computed from each annotator's label frequencies, so it is not fixed at one half."
         }
       ]
     },
@@ -7914,48 +7788,6 @@
       ]
     },
     {
-      "id": "MA-ch04.4",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Threat model, white-box, black-box",
-      "stem": "A vendor says a model is 'robust to attacks', and a buyer asks for the claim in standard threat-modelling terms. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "A white-box attacker knows the model, including its weights and gradients.",
-          "correct": true,
-          "explanation": "White-box names full access to the model internals."
-        },
-        {
-          "label": "B",
-          "text": "A black-box attacker with query access can submit inputs and read outputs but has no view of the weights.",
-          "correct": true,
-          "explanation": "Black-box describes access through outputs alone."
-        },
-        {
-          "label": "C",
-          "text": "A threat model states the attacker's goal, knowledge and allowed changes.",
-          "correct": true,
-          "explanation": "It makes a robustness claim testable."
-        },
-        {
-          "label": "D",
-          "text": "A black-box attack needs the attacker to hold the target's weights but not its training data.",
-          "correct": false,
-          "explanation": "Black-box means no access to the weights."
-        },
-        {
-          "label": "E",
-          "text": "Threat model is another name for the network architecture.",
-          "correct": false,
-          "explanation": "It describes the adversary, not the network."
-        }
-      ]
-    },
-    {
       "id": "MA-ch04.5",
       "type": "multiple-answer",
       "points": 5,
@@ -7994,258 +7826,6 @@
           "text": "A targeted attack seeks a specific chosen wrong class, and an untargeted attack accepts a wrong class of either kind.",
           "correct": true,
           "explanation": "The difference is the attacker's goal."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch04.6",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Transfer attack and surrogate model",
-      "stem": "A team has no access to a deployed classifier's weights or gradients, trains its own classifier on similar public data, crafts images against it and submits them to the deployed system. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Hiding weights and gradients removes the risk of adversarial inputs.",
-          "correct": false,
-          "explanation": "Transfer and query attacks work without internals."
-        },
-        {
-          "label": "B",
-          "text": "A transfer attack requires reading gradients of the deployed model.",
-          "correct": false,
-          "explanation": "Gradients come from the surrogate, not the target."
-        },
-        {
-          "label": "C",
-          "text": "A query-based black-box attack estimates a useful direction from repeated outputs of the deployed system.",
-          "correct": true,
-          "explanation": "It needs outputs, not weights."
-        },
-        {
-          "label": "D",
-          "text": "This is a transfer attack: perturbations crafted on one model often fool another model trained on similar data.",
-          "correct": true,
-          "explanation": "Transferability is the property being exploited."
-        },
-        {
-          "label": "E",
-          "text": "The attacker's own classifier is called a surrogate model.",
-          "correct": true,
-          "explanation": "A surrogate stands in for the unreachable target."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch04.7",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Gradient masking",
-      "stem": "A defended classifier keeps 74% accuracy under a white-box gradient attack but only 41% under a transfer attack at the same budget. The defense includes a non-differentiable preprocessing step. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Gradient masking is another name for adversarial training.",
-          "correct": false,
-          "explanation": "Adversarial training is a min-max training procedure."
-        },
-        {
-          "label": "B",
-          "text": "Gradient masking is a method for certifying robustness.",
-          "correct": false,
-          "explanation": "It is an evaluation artefact, not a certificate."
-        },
-        {
-          "label": "C",
-          "text": "An adaptive attack is one that ignores the defense so results can be compared across defenses.",
-          "correct": false,
-          "explanation": "An adaptive attack is designed with knowledge of the defense."
-        },
-        {
-          "label": "D",
-          "text": "A transfer attack that beats the white-box attack is a warning sign of gradient masking.",
-          "correct": true,
-          "explanation": "A weaker-information attack should not win if gradients were informative."
-        },
-        {
-          "label": "E",
-          "text": "Gradient masking is a defense side effect that makes gradients uninformative, so gradient attacks fail without the model being robust.",
-          "correct": true,
-          "explanation": "The attack fails, the model does not become safe."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch04.8",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Adaptive attacks",
-      "stem": "A reviewer asks the authors of a defense to run attacks designed against it, because the defense adds randomness and a non-differentiable step. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Replacing a non-differentiable step with a differentiable stand-in is a standard adaptive technique.",
-          "correct": true,
-          "explanation": "It restores usable gradients."
-        },
-        {
-          "label": "B",
-          "text": "Adaptive attack and transfer attack are synonyms.",
-          "correct": false,
-          "explanation": "Transfer describes where the attack was crafted; adaptive describes use of defense knowledge."
-        },
-        {
-          "label": "C",
-          "text": "An adaptive attack is built with knowledge of the defense it targets.",
-          "correct": true,
-          "explanation": "It tests the defense as deployed, not a generic attack."
-        },
-        {
-          "label": "D",
-          "text": "Random restarts are a certification technique.",
-          "correct": false,
-          "explanation": "Restarts begin the attack from several starting points; they do not prove anything."
-        },
-        {
-          "label": "E",
-          "text": "Averaging gradients over the defense's random transformations is a standard adaptive technique for randomised defenses.",
-          "correct": true,
-          "explanation": "It handles the randomness."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch04.9",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Empirical bound versus certified bound",
-      "stem": "Group 1 runs a strong 100-step gradient attack and reports 52% accuracy. Group 2 uses a sound but incomplete verifier and certifies 45% of the same images at the same budget. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Certified accuracy is a lower bound on true robust accuracy.",
-          "correct": true,
-          "explanation": "Only images proved robust are counted."
-        },
-        {
-          "label": "B",
-          "text": "Accuracy under the strongest known attack is an upper bound on true robust accuracy.",
-          "correct": true,
-          "explanation": "A failed search does not prove no adversarial example exists."
-        },
-        {
-          "label": "C",
-          "text": "Accuracy under attack is a lower bound on true robust accuracy.",
-          "correct": false,
-          "explanation": "It is an upper bound."
-        },
-        {
-          "label": "D",
-          "text": "Reporting both numbers brackets the true robust accuracy between 45% and 52%.",
-          "correct": true,
-          "explanation": "Lower bound and upper bound together bracket the truth."
-        },
-        {
-          "label": "E",
-          "text": "A sound but incomplete verifier can overstate robustness.",
-          "correct": false,
-          "explanation": "Sound means it never certifies a non-robust image; incompleteness makes it understate."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch04.10",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Certified robustness and randomized smoothing",
-      "stem": "A smoothed classifier returns the class that a base classifier outputs most often when Gaussian noise is added to the input, and a certificate is quoted as an L2 radius. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "A verifier that sometimes returns 'unknown' is called incomplete.",
-          "correct": true,
-          "explanation": "Incomplete means it fails to settle some robust inputs."
-        },
-        {
-          "label": "B",
-          "text": "An L2 certificate of radius R automatically covers an L∞ budget of the same number R.",
-          "correct": false,
-          "explanation": "An L∞ ball of size ε contains changes of L2 length up to ε√d, which exceeds ε."
-        },
-        {
-          "label": "C",
-          "text": "A randomized-smoothing certificate depends on a statistical estimate from many noise samples.",
-          "correct": true,
-          "explanation": "That is why the guarantee is probabilistic."
-        },
-        {
-          "label": "D",
-          "text": "A certified L2 radius covers each perturbation shorter than the radius, up to the small failure probability of the statistical procedure.",
-          "correct": true,
-          "explanation": "The guarantee is on the norm ball, with a probabilistic caveat."
-        },
-        {
-          "label": "E",
-          "text": "The prediction of a smoothed classifier is a majority vote of the base classifier under noise.",
-          "correct": true,
-          "explanation": "That is the construction of randomized smoothing."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch04.11",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Adversarial training and PGD",
-      "stem": "A training run uses an inner loop of multi-step projected gradient ascent inside an L∞ ball and then updates the weights once on the perturbed minibatch. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Projected gradient ascent on the loss takes repeated gradient steps and projects back into the allowed perturbation set after each.",
-          "correct": true,
-          "explanation": "Projection keeps the change within the budget."
-        },
-        {
-          "label": "B",
-          "text": "Adversarial training usually raises clean accuracy.",
-          "correct": false,
-          "explanation": "It typically costs clean accuracy."
-        },
-        {
-          "label": "C",
-          "text": "Robust accuracy after adversarial training is an empirical result and not a proof.",
-          "correct": true,
-          "explanation": "A stronger attack may lower it."
-        },
-        {
-          "label": "D",
-          "text": "Adversarial training is a min-max problem: the inner step maximises loss over perturbations and the outer step minimises it over weights.",
-          "correct": true,
-          "explanation": "That is the min-max structure."
-        },
-        {
-          "label": "E",
-          "text": "Adversarial training at one threat model covers other norms and patches by construction.",
-          "correct": false,
-          "explanation": "The protection is tied to the threat model used in training."
         }
       ]
     },
@@ -9594,48 +9174,6 @@
       ]
     },
     {
-      "id": "MA-ch04.44",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Attack procedure terms",
-      "stem": "A write-up compares gradient-sign and projected gradient descent attacks. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Random restarts mean repeating adversarial training with different seeds.",
-          "correct": false,
-          "explanation": "Restarts mean starting the attack from several random initial perturbations."
-        },
-        {
-          "label": "B",
-          "text": "Projection in this attack means dropping input features.",
-          "correct": false,
-          "explanation": "It means returning to the budget set."
-        },
-        {
-          "label": "C",
-          "text": "Projected gradient descent takes a single step.",
-          "correct": false,
-          "explanation": "It iterates."
-        },
-        {
-          "label": "D",
-          "text": "The gradient-sign method is iterative with projection.",
-          "correct": false,
-          "explanation": "It takes one step."
-        },
-        {
-          "label": "E",
-          "text": "Projected gradient descent is an iterative attack that projects back into the allowed set after each step.",
-          "correct": true,
-          "explanation": "Iteration and projection define it."
-        }
-      ]
-    },
-    {
       "id": "MA-ch04.45",
       "type": "multiple-answer",
       "points": 5,
@@ -9720,90 +9258,6 @@
       ]
     },
     {
-      "id": "MA-ch04.47",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Certificate properties and costs",
-      "stem": "A certificate for a smoothed classifier is reported with a radius and a noise level. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "The certified radius grows with the gap between the top-class probability and the runner-up probability under noise.",
-          "correct": true,
-          "explanation": "A bigger margin allows a bigger radius."
-        },
-        {
-          "label": "B",
-          "text": "Large noise levels can reduce clean accuracy.",
-          "correct": true,
-          "explanation": "Noisy inputs are harder to classify."
-        },
-        {
-          "label": "C",
-          "text": "Randomized smoothing needs many noise samples per prediction.",
-          "correct": true,
-          "explanation": "That raises its cost."
-        },
-        {
-          "label": "D",
-          "text": "A certificate in one norm extends to other norms at no cost.",
-          "correct": false,
-          "explanation": "Covering another norm needs a separate argument."
-        },
-        {
-          "label": "E",
-          "text": "Certification suits narrow, high-stakes properties.",
-          "correct": true,
-          "explanation": "Its cost and scope favour them."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch04.48",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 4,
-      "group": "chapter",
-      "section": null,
-      "source": "Costs and scope of adversarial training",
-      "stem": "A training log notes the cost and scope of adversarial training with a multi-step inner attack. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Protection is tied to the threat model used in training.",
-          "correct": true,
-          "explanation": "Other norms, budgets or patches may not be covered."
-        },
-        {
-          "label": "B",
-          "text": "Held-out robust accuracy is used to choose when to stop training.",
-          "correct": true,
-          "explanation": "It guards against robust overfitting."
-        },
-        {
-          "label": "C",
-          "text": "Adversarial training yields a certified guarantee.",
-          "correct": false,
-          "explanation": "It yields an empirical result."
-        },
-        {
-          "label": "D",
-          "text": "Adversarial training typically lowers clean accuracy.",
-          "correct": true,
-          "explanation": "Robustness is bought with clean accuracy."
-        },
-        {
-          "label": "E",
-          "text": "A K-step inner attack makes each batch cost about K + 1 gradient computations.",
-          "correct": true,
-          "explanation": "K attack steps plus one weight update."
-        }
-      ]
-    },
-    {
       "id": "MA-ch05.1",
       "type": "multiple-answer",
       "points": 5,
@@ -9842,48 +9296,6 @@
           "text": "LIME is a post-hoc method, because it explains a model that has already been trained.",
           "correct": true,
           "explanation": "Post-hoc means the explanation is produced after training from the fitted model."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.2",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Matching questions to methods",
-      "stem": "An analyst holds a trained classifier and asks four questions. Q1: for one applicant, how is the gap between the score and the average score divided among the inputs? Q2: for one denied applicant, what small input change would flip the decision? Q3: near one applicant, what simple model approximates the classifier? Q4: across a held-out set, how much does accuracy fall when one input column is shuffled? Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Q4 is answered by permutation importance, which is a global measure.",
-          "correct": true,
-          "explanation": "Permutation importance is the performance drop when a column is shuffled, summarized over a data set."
-        },
-        {
-          "label": "B",
-          "text": "Q2 is answered by a Shapley value.",
-          "correct": false,
-          "explanation": "Q2 is answered by a counterfactual explanation; Shapley values divide a gap, they do not search for a flip."
-        },
-        {
-          "label": "C",
-          "text": "Q2 is answered by a counterfactual explanation.",
-          "correct": true,
-          "explanation": "A counterfactual explanation names a changed input set that would reverse the decision."
-        },
-        {
-          "label": "D",
-          "text": "Q3 is answered by fitting a local surrogate model, as LIME does.",
-          "correct": true,
-          "explanation": "A local surrogate is a simple model fitted to the classifier's outputs near one input."
-        },
-        {
-          "label": "E",
-          "text": "Q1 is answered by a feature attribution such as a Shapley value.",
-          "correct": true,
-          "explanation": "An attribution splits the difference between one prediction and a reference prediction across inputs."
         }
       ]
     },
@@ -9930,132 +9342,6 @@
       ]
     },
     {
-      "id": "MA-ch05.4",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Reference (baseline) in Shapley values",
-      "stem": "A lender explains one denial with Shapley values and finds that the main reason changes when the explanation is measured against a different reference group. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Comparing with approved applicants and comparing with the whole population ask different questions, so the top reason can differ.",
-          "correct": true,
-          "explanation": "Each reference defines a different contrast, such as why denied rather than approved."
-        },
-        {
-          "label": "B",
-          "text": "By efficiency, the values sum to the applicant's prediction minus the reference's expected prediction.",
-          "correct": true,
-          "explanation": "Efficiency fixes the total that the attributions must split."
-        },
-        {
-          "label": "C",
-          "text": "Shapley values depend on the model alone, so the choice of reference leaves the values unchanged.",
-          "correct": false,
-          "explanation": "The value function is built from the reference, so a different reference changes the values."
-        },
-        {
-          "label": "D",
-          "text": "The reference is part of what a Shapley explanation says, since the values describe a gap from the reference prediction.",
-          "correct": true,
-          "explanation": "Shapley values split the difference between the prediction and the expected prediction under the reference."
-        },
-        {
-          "label": "E",
-          "text": "A different top reason across references is a property of the contrast chosen and does not mean the model changed.",
-          "correct": true,
-          "explanation": "The model is fixed; the reference supplies the comparison."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.5",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Shapley axioms",
-      "stem": "A data scientist lists four properties that a feature attribution can satisfy: efficiency, symmetry, dummy and additivity. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Satisfying these properties shows that the attributions are causal effects of the inputs in the world.",
-          "correct": false,
-          "explanation": "The properties constrain how credit is divided among inputs of the model, not what happens under intervention."
-        },
-        {
-          "label": "B",
-          "text": "Efficiency means the attributions sum to the prediction minus the baseline prediction.",
-          "correct": true,
-          "explanation": "Efficiency says the whole gap is distributed with nothing left over."
-        },
-        {
-          "label": "C",
-          "text": "Symmetry means an input listed earlier in the feature vector receives the larger value.",
-          "correct": false,
-          "explanation": "Symmetry says inputs that play interchangeable roles receive equal values; list order is irrelevant."
-        },
-        {
-          "label": "D",
-          "text": "Additivity means the attributions for a sum of two models equal the sums of the models' attributions.",
-          "correct": true,
-          "explanation": "Attribution of a combined model decomposes into the parts' attributions."
-        },
-        {
-          "label": "E",
-          "text": "The dummy property means an input that makes no difference to the output receives a value of zero.",
-          "correct": true,
-          "explanation": "A null input earns no credit."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.6",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Value function versus allocation rule",
-      "stem": "A colleague says: \"SHAP is the unique attribution method with efficiency, symmetry, dummy and additivity, so it is the correct way to explain a model.\" Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "For a fixed value function, the Shapley value is the unique allocation satisfying efficiency, symmetry, dummy and additivity.",
-          "correct": true,
-          "explanation": "This is the uniqueness result for the allocation rule."
-        },
-        {
-          "label": "B",
-          "text": "Satisfying the properties makes sampling estimates of Shapley values free of estimation error.",
-          "correct": false,
-          "explanation": "Sampled estimates have variance even though the target quantity is well defined."
-        },
-        {
-          "label": "C",
-          "text": "The value function, meaning how a subset of inputs is valued, is a different choice from the allocation rule.",
-          "correct": true,
-          "explanation": "Marginal and conditional value functions give different Shapley values under the same rule."
-        },
-        {
-          "label": "D",
-          "text": "The four properties also fix the value function, so the choice between marginal and conditional valuation is already settled.",
-          "correct": false,
-          "explanation": "The value function is a separate modeling choice that the axioms do not determine."
-        },
-        {
-          "label": "E",
-          "text": "The properties show that the attribution answers the question a given user wants answered.",
-          "correct": false,
-          "explanation": "Uniqueness of the rule says nothing about whether the explanation fits the purpose."
-        }
-      ]
-    },
-    {
       "id": "MA-ch05.7",
       "type": "multiple-answer",
       "points": 5,
@@ -10098,216 +9384,6 @@
       ]
     },
     {
-      "id": "MA-ch05.8",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Attribution versus information in the data",
-      "stem": "Two columns in a data set are exact copies of each other. Three models, one using the first column, one using the second, and one using both equally, give identical predictions on every row, yet their attributions differ. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Two columns that are exact copies are an extreme case of multicollinearity.",
-          "correct": true,
-          "explanation": "Multicollinearity means inputs are strongly correlated, so their separate roles are hard to identify."
-        },
-        {
-          "label": "B",
-          "text": "Shapley values split credit equally between exact copies regardless of what the model reads.",
-          "correct": false,
-          "explanation": "Credit follows the model's use; a model reading one copy credits that one under the marginal version."
-        },
-        {
-          "label": "C",
-          "text": "A model that gives the second copy a value of zero shows that the second copy carries no information about the outcome.",
-          "correct": false,
-          "explanation": "The copy carries the same information; the model simply does not read it."
-        },
-        {
-          "label": "D",
-          "text": "A zero attribution means the model does not use the input, which differs from the input being uninformative about the outcome.",
-          "correct": true,
-          "explanation": "Use by the model and information in the data are different properties."
-        },
-        {
-          "label": "E",
-          "text": "Models with identical predictions on the observed rows can receive different attributions.",
-          "correct": true,
-          "explanation": "Attribution describes how the model reads its inputs, not the predictions alone."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.9",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Additivity of attributions",
-      "stem": "A team averages two models' predicted probabilities to form an ensemble and asks how to explain the ensemble. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Averaging two models makes the attributions of the ensemble zero when the members disagree about an input.",
-          "correct": false,
-          "explanation": "Disagreement shrinks the averaged value only partly; it does not cancel to zero."
-        },
-        {
-          "label": "B",
-          "text": "Additivity says the ensemble's attribution equals the larger of the two models' attributions.",
-          "correct": false,
-          "explanation": "Additivity is linear combination, not a maximum."
-        },
-        {
-          "label": "C",
-          "text": "The ensemble's attributions sum to its prediction minus its average prediction, by efficiency.",
-          "correct": true,
-          "explanation": "Efficiency applies to the ensemble as it does to each member."
-        },
-        {
-          "label": "D",
-          "text": "The ensemble's attribution for an input equals the average of the two models' attributions, by additivity.",
-          "correct": true,
-          "explanation": "Attributions of a sum or average decompose into the parts' attributions."
-        },
-        {
-          "label": "E",
-          "text": "The ensemble's attributions need a fresh computation because they are not obtainable from the two models' attributions.",
-          "correct": false,
-          "explanation": "Additivity makes the combination direct when the same reference is used."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.10",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Computing Shapley values",
-      "stem": "An analyst computes exact Shapley values by evaluating the model on subsets of the input features, called coalitions. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "TreeSHAP ignores the tree structure and enumerates the coalitions one by one.",
-          "correct": false,
-          "explanation": "TreeSHAP uses the tree structure to avoid full enumeration."
-        },
-        {
-          "label": "B",
-          "text": "KernelSHAP is model-specific and needs the model's internal weights.",
-          "correct": false,
-          "explanation": "KernelSHAP is model-agnostic and needs only the model's outputs."
-        },
-        {
-          "label": "C",
-          "text": "Exact computation grows exponentially with the number of inputs because the number of coalitions doubles with each added input.",
-          "correct": true,
-          "explanation": "With n inputs there are 2 to the power n coalitions."
-        },
-        {
-          "label": "D",
-          "text": "Averaging marginal contributions over random feature orderings gives a sampling (Monte Carlo) estimate of Shapley values.",
-          "correct": true,
-          "explanation": "Permutation sampling trades exactness for speed."
-        },
-        {
-          "label": "E",
-          "text": "The cost of exact computation grows linearly with the number of inputs.",
-          "correct": false,
-          "explanation": "Exact enumeration is exponential, which is why approximations are used."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.11",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Partial dependence versus ICE",
-      "stem": "A model predicts y as s times x, where s is a binary input equal to +1 for half the customers and -1 for the others, independent of x. A partial dependence plot for x comes out flat. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Partial dependence plots show causal effects of x even when x is correlated with other inputs.",
-          "correct": false,
-          "explanation": "Averaging over unrealistic combinations can mislead, and the plot describes the model, not causation."
-        },
-        {
-          "label": "B",
-          "text": "The partial dependence plot is the average of the individual conditional expectation (ICE) curves.",
-          "correct": true,
-          "explanation": "PDP is the pointwise mean of the ICE curves."
-        },
-        {
-          "label": "C",
-          "text": "Opposite-sloping ICE curves can average to a flat partial dependence plot, hiding the interaction with s.",
-          "correct": true,
-          "explanation": "Averaging conceals heterogeneity across instances."
-        },
-        {
-          "label": "D",
-          "text": "A flat partial dependence plot shows that x has no influence on individual predictions.",
-          "correct": false,
-          "explanation": "Individual predictions still change with x; the average hides it."
-        },
-        {
-          "label": "E",
-          "text": "ICE plots are a global summary and partial dependence plots are local.",
-          "correct": false,
-          "explanation": "ICE curves are per instance (local); the PDP averages them (global)."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.12",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Permutation versus impurity-based importance",
-      "stem": "A team reports importance scores for a random forest. Permutation importance is computed on held-out data, and the forest also reports impurity-based importance. One input is a random customer ID, and two other columns are copies of each other. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Impurity-based importance is measured on held-out data.",
-          "correct": false,
-          "explanation": "Impurity-based importance totals split gains on the training data."
-        },
-        {
-          "label": "B",
-          "text": "With two copies of the same information, shuffling one column can understate reliance, because the model can use the other copy.",
-          "correct": true,
-          "explanation": "Correlated inputs share credit, so single-column permutation importance is diluted."
-        },
-        {
-          "label": "C",
-          "text": "Impurity-based importance can favour inputs with many distinct values, such as an ID, because they offer more candidate splits.",
-          "correct": true,
-          "explanation": "High-cardinality inputs can earn importance by fitting noise."
-        },
-        {
-          "label": "D",
-          "text": "Permutation importance is the drop in model performance when one input column is shuffled.",
-          "correct": true,
-          "explanation": "Shuffling breaks the link between the column and the label, and the score drop measures reliance."
-        },
-        {
-          "label": "E",
-          "text": "A positive permutation importance shows that the input has a causal effect on the real-world outcome.",
-          "correct": false,
-          "explanation": "Permutation importance measures reliance by the model, which is predictive, not causal."
-        }
-      ]
-    },
-    {
       "id": "MA-ch05.13",
       "type": "multiple-answer",
       "points": 5,
@@ -10346,132 +9422,6 @@
           "text": "Confounding is irrelevant to reading an attribution as an effect.",
           "correct": false,
           "explanation": "Confounders can create associations that the model uses without any effect of the input."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.14",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Integrated gradients and completeness",
-      "stem": "A researcher compares plain gradient saliency with integrated gradients (IG) on the model f(x1, x2) equal to the sum x1 + x2 capped at 1, at the input (1, 1) with baseline (0, 0). Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "The choice of baseline can change IG attributions, so the baseline is part of the explanation.",
-          "correct": true,
-          "explanation": "A different baseline gives a different path and different values."
-        },
-        {
-          "label": "B",
-          "text": "A plain gradient saliency map satisfies completeness.",
-          "correct": false,
-          "explanation": "Plain gradients do not sum to the change in output; IG was built to fix this."
-        },
-        {
-          "label": "C",
-          "text": "A gradient can be near zero where the output is saturated, so a saliency map can miss an input that matters.",
-          "correct": true,
-          "explanation": "Gradient saturation hides influence in flat regions."
-        },
-        {
-          "label": "D",
-          "text": "Integrated gradients attribute by integrating the gradient along a path from a baseline to the input.",
-          "correct": true,
-          "explanation": "IG accumulates gradient along the straight-line path."
-        },
-        {
-          "label": "E",
-          "text": "Completeness means the attributions sum to the output at the input minus the output at the baseline.",
-          "correct": true,
-          "explanation": "This is the IG counterpart of efficiency."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.15",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Sanity checks for saliency maps",
-      "stem": "A team tests a saliency-map method for a chest X-ray classifier by recomputing the maps after replacing the trained weights with random weights (model randomization) and after retraining on shuffled labels (data randomization). The maps barely change. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Maps that stay the same with random weights show the method is insensitive to what the model learned.",
-          "correct": true,
-          "explanation": "An explanation of a trained model should differ from that of an untrained model."
-        },
-        {
-          "label": "B",
-          "text": "A method whose maps act like an edge detector whichever model is used is describing the image, not the model.",
-          "correct": true,
-          "explanation": "An explanation insensitive to the model fails the sanity checks."
-        },
-        {
-          "label": "C",
-          "text": "Passing both randomization tests is sufficient to establish that a method is faithful.",
-          "correct": false,
-          "explanation": "These are necessary sanity checks, not proof of faithfulness."
-        },
-        {
-          "label": "D",
-          "text": "Radiologists approving the maps is a test of faithfulness.",
-          "correct": false,
-          "explanation": "Approval measures plausibility, not whether the maps reflect the model."
-        },
-        {
-          "label": "E",
-          "text": "Retraining on shuffled labels is called a data randomization test.",
-          "correct": true,
-          "explanation": "It checks whether maps depend on the relation between inputs and labels."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.16",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Deletion test",
-      "stem": "Two attribution methods, P and Q, rank pixels of chest X-rays. A deletion test replaces the top-ranked pixels with a grey value and measures how far the classifier's predicted probability falls, with a random ranking as the comparison. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "A large drop after deleting a region shows that the region causes the disease in patients.",
-          "correct": false,
-          "explanation": "The drop shows model sensitivity, not a causal role in the patient."
-        },
-        {
-          "label": "B",
-          "text": "A deletion test measures how plausible the highlighted regions look to a clinician.",
-          "correct": false,
-          "explanation": "Plausibility is a human rating; a deletion test checks model behavior."
-        },
-        {
-          "label": "C",
-          "text": "Replacing pixels can create images unlike the training data, so some of the drop can reflect the replacement rather than importance.",
-          "correct": true,
-          "explanation": "This is the out-of-distribution problem of perturbation-based tests."
-        },
-        {
-          "label": "D",
-          "text": "A drop just slightly larger than the random-ranking drop is strong evidence of faithfulness.",
-          "correct": false,
-          "explanation": "The random ranking is the baseline, and a small gap is weak evidence."
-        },
-        {
-          "label": "E",
-          "text": "A deletion test removes the highest-ranked features and checks whether the model's output falls.",
-          "correct": true,
-          "explanation": "A faithful ranking should identify features the model relies on."
         }
       ]
     },
@@ -10640,90 +9590,6 @@
           "text": "A plausible counterfactual resembles realistic data rather than an unusual combination of inputs.",
           "correct": true,
           "explanation": "Plausibility asks that the changed point lie where real cases lie."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.21",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Instability of LIME",
-      "stem": "A manager runs LIME twice on the same input of a deterministic classifier and gets different top features. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "The overlap of top-k feature sets across runs, such as the Jaccard similarity, quantifies stability.",
-          "correct": true,
-          "explanation": "Jaccard similarity is the size of the intersection over the size of the union."
-        },
-        {
-          "label": "B",
-          "text": "Drawing more perturbed samples typically reduces run-to-run variation.",
-          "correct": true,
-          "explanation": "A larger sample reduces randomness in the fitted surrogate."
-        },
-        {
-          "label": "C",
-          "text": "The variation shows that the classifier returns different outputs for the same input.",
-          "correct": false,
-          "explanation": "The classifier is deterministic; the sampling inside the explainer varies."
-        },
-        {
-          "label": "D",
-          "text": "The variation comes from the random sampling of perturbed points, which makes the explanation unstable.",
-          "correct": true,
-          "explanation": "LIME's surrogate is fitted to random samples."
-        },
-        {
-          "label": "E",
-          "text": "Picking the run whose features look most sensible is cherry-picking, not a way to settle the disagreement.",
-          "correct": true,
-          "explanation": "Selecting by plausibility ignores the evidence about instability."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.22",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Fidelity of a local surrogate",
-      "stem": "LIME fits a weighted linear model to the classifier's outputs on synthetic points sampled around one input, and the weighted R-squared of the fit is low. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "A well-fitting local surrogate describes the classifier far from the input.",
-          "correct": false,
-          "explanation": "The explanation is local; fit near one input says nothing about distant regions."
-        },
-        {
-          "label": "B",
-          "text": "Because LIME applies to many kinds of classifier, its coefficients are faithful regardless of the fit.",
-          "correct": false,
-          "explanation": "Model-agnostic does not mean faithful; fit quality must be checked."
-        },
-        {
-          "label": "C",
-          "text": "Independently perturbed points are guaranteed to resemble real data.",
-          "correct": false,
-          "explanation": "Independent perturbation can create unrealistic, out-of-distribution points."
-        },
-        {
-          "label": "D",
-          "text": "Widening the neighborhood improves how well a linear model fits the classifier's local behavior.",
-          "correct": false,
-          "explanation": "A wider region is more nonlinear; a narrower one fits better but covers less."
-        },
-        {
-          "label": "E",
-          "text": "A low weighted R-squared signals low fidelity: the surrogate reproduces little of the classifier's local behavior.",
-          "correct": true,
-          "explanation": "Fidelity is how closely the surrogate matches the model near the input."
         }
       ]
     },
@@ -11274,48 +10140,6 @@
       ]
     },
     {
-      "id": "MA-ch05.36",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Choosing an importance measure",
-      "stem": "A team must report importance for a random-forest model of loan default using three tools: impurity-based importance, permutation importance on held-out data, and the mean absolute Shapley value. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "The mean absolute Shapley value summarizes the typical size of an input's contribution to predictions.",
-          "correct": true,
-          "explanation": "Taking absolute values and averaging over rows gives a global magnitude."
-        },
-        {
-          "label": "B",
-          "text": "Different importance measures answer different questions, so they can rank inputs differently.",
-          "correct": true,
-          "explanation": "One measures split gain, one measures performance loss, one measures contribution size."
-        },
-        {
-          "label": "C",
-          "text": "The mean absolute Shapley value shows whether an input raises or lowers predictions on average.",
-          "correct": false,
-          "explanation": "The absolute value discards direction."
-        },
-        {
-          "label": "D",
-          "text": "Permutation importance measures how large an input's contribution to the predictions is, not its effect on accuracy.",
-          "correct": false,
-          "explanation": "It measures the effect on performance; contribution size is what Shapley magnitudes measure."
-        },
-        {
-          "label": "E",
-          "text": "Permutation importance is computed from the training-time splits of the trees.",
-          "correct": false,
-          "explanation": "Permutation importance uses performance after shuffling, ideally on held-out data."
-        }
-      ]
-    },
-    {
       "id": "MA-ch05.37",
       "type": "multiple-answer",
       "points": 5,
@@ -11396,90 +10220,6 @@
           "text": "An explanation is a description of a model or a prediction, produced by a method for a particular purpose.",
           "correct": true,
           "explanation": "It can be local or global and can be faithful or unfaithful."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.39",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Interactions and Shapley values",
-      "stem": "In a model, the output rises only when inputs A and B are both present, and input C never changes the output. A team explains the output with Shapley values. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Shapley values divide the joint contribution of interacting inputs between them.",
-          "correct": true,
-          "explanation": "Averaging marginal contributions over orderings shares the interaction credit."
-        },
-        {
-          "label": "B",
-          "text": "An interaction means the effect of one input depends on the value of another.",
-          "correct": true,
-          "explanation": "The contribution of A depends on whether B is present."
-        },
-        {
-          "label": "C",
-          "text": "An input's marginal contribution depends on which other inputs are already present, so Shapley values average over orderings.",
-          "correct": true,
-          "explanation": "Averaging over coalitions makes the credit independent of order."
-        },
-        {
-          "label": "D",
-          "text": "An input with no effect alone can still have a nonzero Shapley value through interactions.",
-          "correct": true,
-          "explanation": "Its marginal contribution can be positive in some coalitions."
-        },
-        {
-          "label": "E",
-          "text": "Removing one input at a time gives effects that add up to the total, even with an interaction.",
-          "correct": false,
-          "explanation": "With an interaction, one-at-a-time effects can miss or double count the joint contribution."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch05.40",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 5,
-      "group": "chapter",
-      "section": null,
-      "source": "Model-agnostic versus model-specific methods",
-      "stem": "An analyst groups explanation methods by how they access the model. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "A saliency map assigns importance scores to input regions, often from gradients.",
-          "correct": true,
-          "explanation": "It highlights which pixels the output is most sensitive to."
-        },
-        {
-          "label": "B",
-          "text": "Gradient-based methods apply directly to a model made of decision trees.",
-          "correct": false,
-          "explanation": "Tree ensembles are not differentiable in the inputs."
-        },
-        {
-          "label": "C",
-          "text": "TreeSHAP is model-specific, because it uses the structure of tree ensembles.",
-          "correct": true,
-          "explanation": "It exploits the tree structure for efficient computation."
-        },
-        {
-          "label": "D",
-          "text": "Integrated gradients is model-specific, because it needs a differentiable model.",
-          "correct": true,
-          "explanation": "It uses gradients of the output with respect to the inputs."
-        },
-        {
-          "label": "E",
-          "text": "LIME and KernelSHAP are model-agnostic, because they need just the model's outputs.",
-          "correct": true,
-          "explanation": "They query the model as a black box."
         }
       ]
     },
@@ -12702,48 +11442,6 @@
       ]
     },
     {
-      "id": "MA-ch06.29",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 6,
-      "group": "chapter",
-      "section": null,
-      "source": "Cohen's kappa and label validity",
-      "stem": "Two annotators label 100 clinical notes. They agree on 90, and each calls 90% of the notes positive. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Cohen's kappa corrects observed agreement for the agreement expected by chance.",
-          "correct": true,
-          "explanation": "Kappa is observed agreement minus chance agreement, scaled by the maximum possible improvement over chance."
-        },
-        {
-          "label": "B",
-          "text": "Kappa can be low even when raw agreement is high.",
-          "correct": true,
-          "explanation": "A dominant category inflates chance agreement, which lowers kappa."
-        },
-        {
-          "label": "C",
-          "text": "Inter-annotator agreement measures consistency of labelling, not validity.",
-          "correct": true,
-          "explanation": "Annotators can agree with each other and share the same systematic error."
-        },
-        {
-          "label": "D",
-          "text": "Chance agreement is high when one category dominates, so kappa falls below raw agreement.",
-          "correct": true,
-          "explanation": "A skewed class balance inflates the chance term."
-        },
-        {
-          "label": "E",
-          "text": "Agreement between annotators is a measure of label validity.",
-          "correct": false,
-          "explanation": "Validity asks whether labels capture the true condition, which agreement does not show."
-        }
-      ]
-    },
-    {
       "id": "MA-ch06.30",
       "type": "multiple-answer",
       "points": 5,
@@ -12992,48 +11690,6 @@
           "text": "Different causal graphs can imply the same joint distribution of X and Y, so the stories are observationally equivalent.",
           "correct": true,
           "explanation": "Observational equivalence means data on X and Y alone cannot choose between the graphs."
-        }
-      ]
-    },
-    {
-      "id": "MA-ch06.36",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 6,
-      "group": "chapter",
-      "section": null,
-      "source": "Collider, mediator and adjustment",
-      "stem": "An analyst adjusts a comparison for a variable that is influenced by both the treatment and the outcome, and separately for a variable lying on the path from treatment to outcome. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Conditioning on a collider can create a spurious association between its causes.",
-          "correct": true,
-          "explanation": "Adjusting for a common effect opens a path that was closed."
-        },
-        {
-          "label": "B",
-          "text": "Adding more adjustment variables reduces bias whatever their causal role.",
-          "correct": false,
-          "explanation": "Adjusting for colliders or mediators can introduce or block real paths."
-        },
-        {
-          "label": "C",
-          "text": "A variable with arrows pointing into it from two other variables is a collider.",
-          "correct": true,
-          "explanation": "A collider is a common effect of two variables."
-        },
-        {
-          "label": "D",
-          "text": "A mediator lies on the path from treatment to outcome, so adjusting for it blocks part of the effect.",
-          "correct": true,
-          "explanation": "Mediators carry the effect, and conditioning on them removes that part."
-        },
-        {
-          "label": "E",
-          "text": "A confounder is a variable caused by the treatment.",
-          "correct": false,
-          "explanation": "A confounder is a cause of both treatment and outcome, and a variable caused by treatment is a mediator or descendant."
         }
       ]
     },
@@ -16356,48 +15012,6 @@
       ]
     },
     {
-      "id": "MA-ch07.23",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": 7,
-      "group": "chapter",
-      "section": null,
-      "source": "Causal graph vocabulary",
-      "stem": "In a causal graph, a protected attribute A affects a credential E, which feeds a predictor, and unobserved background factors U affect E. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "Path-specific fairness allows some paths from the attribute to the prediction and blocks others.",
-          "correct": true,
-          "explanation": "It treats paths differently according to a judgment about which are acceptable."
-        },
-        {
-          "label": "B",
-          "text": "A counterfactual evaluation holds the background factors U fixed.",
-          "correct": true,
-          "explanation": "The same individual is considered under a different attribute value."
-        },
-        {
-          "label": "C",
-          "text": "A counterfactual is a quantity observed directly in the data.",
-          "correct": false,
-          "explanation": "It concerns a hypothetical alternative that is not observed."
-        },
-        {
-          "label": "D",
-          "text": "E is a confounder of A and the prediction.",
-          "correct": false,
-          "explanation": "A confounder is a common cause of two variables, which E is not here."
-        },
-        {
-          "label": "E",
-          "text": "E is a mediator on the path from A to the prediction.",
-          "correct": true,
-          "explanation": "A mediator lies on a path between a cause and an outcome."
-        }
-      ]
-    },
-    {
       "id": "MA-ch07.24",
       "type": "multiple-answer",
       "points": 5,
@@ -17375,9 +15989,9 @@
       "statements": [
         {
           "label": "A",
-          "text": "A reliability diagram shows the gap between confidence and observed frequency.",
+          "text": "A gap between stated confidence and observed accuracy is a calibration error.",
           "correct": true,
-          "explanation": "It plots observed accuracy against stated confidence in bins."
+          "explanation": "Calibration compares stated confidence with how often the model is right."
         },
         {
           "label": "B",
@@ -17483,7 +16097,7 @@
         },
         {
           "label": "E",
-          "text": "Report calibration of the predicted probabilities with a reliability diagram.",
+          "text": "Report calibration of the predicted probabilities: among cases scored 70%, the share that turn out positive.",
           "correct": true,
           "explanation": "That names the property of probability values the prompt is after."
         }
@@ -18599,9 +17213,9 @@
         },
         {
           "label": "B",
-          "text": "A single-prediction attribution is a global explanation.",
+          "text": "A global explanation describes the model's behaviour for one chosen case.",
           "correct": false,
-          "explanation": "An attribution for one prediction is local."
+          "explanation": "A global explanation describes behaviour in aggregate; one case is local."
         },
         {
           "label": "C",
@@ -18617,7 +17231,7 @@
         },
         {
           "label": "E",
-          "text": "A partial dependence plot averaged over many rows is a local explanation.",
+          "text": "The average effect of income across many rows is a local explanation.",
           "correct": false,
           "explanation": "Averaging over many rows gives a global view of an input's effect."
         }
@@ -18704,48 +17318,6 @@
           "text": "The tree is trained on the true labels so that it explains the black box.",
           "correct": false,
           "explanation": "To explain the black box the surrogate is trained on the black box's own predictions."
-        }
-      ]
-    },
-    {
-      "id": "MA-jargon.46",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": null,
-      "group": "foundations",
-      "section": "Jargon test: explainability",
-      "source": "Saliency and attribution",
-      "stem": "A heat map highlights regions of a chest X-ray that drove a classifier's output. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "A saliency map is a counterfactual explanation.",
-          "correct": false,
-          "explanation": "A counterfactual describes an altered input that flips the outcome; a saliency map scores existing inputs."
-        },
-        {
-          "label": "B",
-          "text": "A highlighted region shows where the disease is located in the patient.",
-          "correct": false,
-          "explanation": "The map describes the model's reliance, not the patient's biology."
-        },
-        {
-          "label": "C",
-          "text": "An attribution method assigns each input feature a share of a prediction.",
-          "correct": true,
-          "explanation": "Attribution divides a prediction among inputs."
-        },
-        {
-          "label": "D",
-          "text": "Shapley values are one kind of attribution method.",
-          "correct": true,
-          "explanation": "Shapley values attribute a prediction to features using a game-theoretic definition."
-        },
-        {
-          "label": "E",
-          "text": "A saliency map shows which input regions most affect the model's output score.",
-          "correct": true,
-          "explanation": "Saliency is a sensitivity of the output to the input."
         }
       ]
     },
@@ -18887,7 +17459,7 @@
       "statements": [
         {
           "label": "A",
-          "text": "A chain-of-thought is a different thing from an attribution over the input features.",
+          "text": "A chain-of-thought is a different thing from a score of how much each input feature mattered.",
           "correct": true,
           "explanation": "One is generated text and the other is a score assigned to inputs."
         },
@@ -18914,48 +17486,6 @@
           "text": "Chain-of-thought is generated text, so it is not by itself a faithful account of the model's computation.",
           "correct": true,
           "explanation": "The text is an output and may not reflect the process that produced the answer."
-        }
-      ]
-    },
-    {
-      "id": "MA-jargon.51",
-      "type": "multiple-answer",
-      "points": 5,
-      "chapter": null,
-      "group": "foundations",
-      "section": "Jargon test: explainability",
-      "source": "Named explanation methods",
-      "stem": "An analyst lists four explanation tools: LIME, SHAP, permutation importance and a partial dependence plot, and asks which is which. Check each statement that is true.",
-      "statements": [
-        {
-          "label": "A",
-          "text": "SHAP assigns attributions based on Shapley values.",
-          "correct": true,
-          "explanation": "SHAP is the Shapley value attribution method."
-        },
-        {
-          "label": "B",
-          "text": "A partial dependence plot is a local explanation of one prediction.",
-          "correct": false,
-          "explanation": "It averages over many rows to show an input's average effect, a global view."
-        },
-        {
-          "label": "C",
-          "text": "Permutation importance measures how much performance drops when one feature is shuffled.",
-          "correct": true,
-          "explanation": "It is a global importance measure based on shuffling."
-        },
-        {
-          "label": "D",
-          "text": "LIME fits a local surrogate on perturbed points near one input.",
-          "correct": true,
-          "explanation": "LIME is a local surrogate method."
-        },
-        {
-          "label": "E",
-          "text": "Integrated gradients is a global surrogate model.",
-          "correct": false,
-          "explanation": "Integrated gradients is an attribution method that accumulates gradients along a path from a baseline."
         }
       ]
     },
@@ -19517,9 +18047,9 @@
       "statements": [
         {
           "label": "A",
-          "text": "A reliability diagram is a standard way to inspect calibration.",
+          "text": "Expected calibration error summarizes the gap between predicted probability and observed frequency.",
           "correct": true,
-          "explanation": "It plots predicted probability against observed frequency."
+          "explanation": "It averages that gap across bins of predicted probability."
         },
         {
           "label": "B",

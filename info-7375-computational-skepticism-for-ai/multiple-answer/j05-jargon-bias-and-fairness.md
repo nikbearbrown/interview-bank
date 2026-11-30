@@ -268,7 +268,7 @@ A face dataset is collected from social media photos of young adults and then us
 
 A risk score is well calibrated across the whole population but its calibration has not been checked for each group. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. A reliability diagram is a standard way to inspect calibration.
+- [ ] A. Expected calibration error summarizes the gap between predicted probability and observed frequency.
 - [ ] B. Overall calibration guarantees calibration within each group.
 - [ ] C. Calibration is the same as accuracy.
 - [ ] D. Calibration means that among people given score p, about a fraction p have the outcome.
@@ -278,7 +278,7 @@ A risk score is well calibrated across the whole population but its calibration 
 
 **Why:**
 
-- A: It plots predicted probability against observed frequency.
+- A: It averages that gap across bins of predicted probability.
 - B: Group-level miscalibration can cancel out in the average.
 - C: Calibration compares probabilities to frequencies; accuracy counts correct decisions.
 - D: Stated probability matches observed frequency.

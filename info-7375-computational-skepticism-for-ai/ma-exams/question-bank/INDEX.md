@@ -1,6 +1,6 @@
 # Question bank index: INFO 7375 Computational Skepticism for AI
 
-Snapshot 2026-11-08 of `interview-bank/info-7375-computational-skepticism-for-ai`. **480 multiple-answer questions** in 17 files, each with five statements worth 1 point (5 points a question). `questions.json` is the same bank as data, with keys and explanations.
+Snapshot 2026-11-08, cut to the exam scope on 2026-11-30 (35 questions moved to `not-on-exam/`), of `interview-bank/info-7375-computational-skepticism-for-ai`. **445 multiple-answer questions** in 17 files, each with five statements worth 1 point (5 points a question). `questions.json` is the same bank as data, with keys and explanations.
 
 | Group | Chapter | Section | Questions |
 |---|---|---|---|
@@ -10,15 +10,15 @@ Snapshot 2026-11-08 of `interview-bank/info-7375-computational-skepticism-for-ai
 | foundations |  | 4. Exploratory data analysis, data quality and missing data | 7 |
 | foundations |  | 5. Modeling basics: fit, overfitting and evaluation | 7 |
 | chapter | 1 | None | 38 |
-| chapter | 2 | None | 42 |
-| chapter | 3 | None | 66 |
-| chapter | 4 | None | 48 |
-| chapter | 5 | None | 41 |
-| chapter | 6 | None | 93 |
-| chapter | 7 | None | 37 |
+| chapter | 2 | None | 41 |
+| chapter | 3 | None | 64 |
+| chapter | 4 | None | 38 |
+| chapter | 5 | None | 24 |
+| chapter | 6 | None | 91 |
+| chapter | 7 | None | 36 |
 | foundations |  | Jargon test: probability and confidence | 12 |
 | foundations |  | Jargon test: data validation and provenance | 12 |
 | foundations |  | Jargon test: robustness and distribution shift | 12 |
-| foundations |  | Jargon test: explainability | 12 |
+| foundations |  | Jargon test: explainability | 10 |
 | foundations |  | Jargon test: bias and fairness | 14 |
 | foundations |  | Jargon test: wrong word, right word | 14 |

@@ -100,21 +100,21 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 - D (true): It encodes the answer the model is meant to predict.
 - E (false): That is overfitting.
 
-**7.** A colleague says: "SHAP is the unique attribution method with efficiency, symmetry, dummy and additivity, so it is the correct way to explain a model." Check each statement that is true.  *(5 points)*
+**7.** A reviewer notes that the words interpretability, explanation and transparency are used loosely in a vendor document. Check each statement that is true.  *(5 points)*
 
-- [ ] A. For a fixed value function, the Shapley value is the unique allocation satisfying efficiency, symmetry, dummy and additivity.
-- [ ] B. Satisfying the properties makes sampling estimates of Shapley values free of estimation error.
-- [ ] C. The value function, meaning how a subset of inputs is valued, is a different choice from the allocation rule.
-- [ ] D. The four properties also fix the value function, so the choice between marginal and conditional valuation is already settled.
-- [ ] E. The properties show that the attribution answers the question a given user wants answered.
+- [ ] A. Transparency means a method produces a reason for each prediction.
+- [ ] B. Publishing the weights makes a model interpretable.
+- [ ] C. An explanation is a property of the model's architecture, such as being linear.
+- [ ] D. Interpretability is a property of the model: how readily a person can understand how it maps inputs to outputs.
+- [ ] E. An explanation is a description of a model or a prediction, produced by a method for a particular purpose.
 
-**Key:** A=T B=F C=T D=F E=F  |  `MA-ch05.6`  |  *None*  |  source: Value function versus allocation rule
+**Key:** A=F B=F C=F D=T E=T  |  `MA-ch05.38`  |  *None*  |  source: Interpretability, explanation and transparency
 
-- A (true): This is the uniqueness result for the allocation rule.
-- B (false): Sampled estimates have variance even though the target quantity is well defined.
-- C (true): Marginal and conditional value functions give different Shapley values under the same rule.
-- D (false): The value function is a separate modeling choice that the axioms do not determine.
-- E (false): Uniqueness of the rule says nothing about whether the explanation fits the purpose.
+- A (false): Transparency means access to the model's internals, such as weights and code.
+- B (false): Access to weights is transparency, and a large network stays hard to understand.
+- C (false): An explanation is a description produced for a purpose, often post-hoc; architecture relates to interpretability.
+- D (true): A sparse linear model is more interpretable than a deep network.
+- E (true): It can be local or global and can be faithful or unfaithful.
 
 **8.** A model answers each of 20 test prompts correctly with probability 0.8, independently, and the number correct is modeled as binomial. Which statements are correct? Check each statement that is true.  *(5 points)*
 
@@ -132,21 +132,21 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 - D (true): These are the defining conditions of the binomial model.
 - E (false): They describe variance relative to the model, not a difference in means.
 
-**9.** A heat map highlights regions of a chest X-ray that drove a classifier's output. Check each statement that is true.  *(5 points)*
+**9.** Clinicians rate heat maps from two explanation methods for whether the highlighted regions make clinical sense, and one method scores much higher. Check each statement that is true.  *(5 points)*
 
-- [ ] A. A saliency map is a counterfactual explanation.
-- [ ] B. A highlighted region shows where the disease is located in the patient.
-- [ ] C. An attribution method assigns each input feature a share of a prediction.
-- [ ] D. Shapley values are one kind of attribution method.
-- [ ] E. A saliency map shows which input regions most affect the model's output score.
+- [ ] A. A highly plausible explanation is therefore a highly faithful one.
+- [ ] B. Faithfulness means the explanation reflects what the model actually computes.
+- [ ] C. Tuning an explanation generator to maximize human ratings can raise plausibility while lowering faithfulness.
+- [ ] D. Plausibility means the explanation reproduces the model's output on perturbed inputs.
+- [ ] E. Faithfulness is measured by asking users to rate how convincing the explanation is.
 
-**Key:** A=F B=F C=T D=T E=T  |  `MA-jargon.46`  |  *Jargon test: explainability*  |  source: Saliency and attribution
+**Key:** A=F B=T C=T D=F E=F  |  `MA-ch05.17`  |  *None*  |  source: Faithfulness versus plausibility
 
-- A (false): A counterfactual describes an altered input that flips the outcome; a saliency map scores existing inputs.
-- B (false): The map describes the model's reliance, not the patient's biology.
-- C (true): Attribution divides a prediction among inputs.
-- D (true): Shapley values attribute a prediction to features using a game-theoretic definition.
-- E (true): Saliency is a sensitivity of the output to the input.
+- A (false): The two can diverge, for example when a model relies on a cue clinicians find odd.
+- B (true): It is a property relating the explanation to the model.
+- C (true): Optimizing for approval rewards appearance rather than fidelity.
+- D (false): Plausibility is how reasonable the explanation looks to people.
+- E (false): User ratings measure plausibility; faithfulness needs tests such as intervention on inputs.
 
 **10.** A prompt says: "make the model robust against attacks and against new data." Check each statement that is true.  *(5 points)*
 

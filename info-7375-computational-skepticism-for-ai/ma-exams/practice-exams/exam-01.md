@@ -130,7 +130,7 @@
 
 **16.** A risk score is well calibrated across the whole population but its calibration has not been checked for each group. Check each statement that is true.  *(5 points)*
 
-- [ ] A. A reliability diagram is a standard way to inspect calibration.
+- [ ] A. Expected calibration error summarizes the gap between predicted probability and observed frequency.
 - [ ] B. Overall calibration guarantees calibration within each group.
 - [ ] C. Calibration is the same as accuracy.
 - [ ] D. Calibration means that among people given score p, about a fraction p have the outcome.

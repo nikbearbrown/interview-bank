@@ -246,7 +246,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 **16.** A risk score is well calibrated across the whole population but its calibration has not been checked for each group. Check each statement that is true.  *(5 points)*
 
-- [ ] A. A reliability diagram is a standard way to inspect calibration.
+- [ ] A. Expected calibration error summarizes the gap between predicted probability and observed frequency.
 - [ ] B. Overall calibration guarantees calibration within each group.
 - [ ] C. Calibration is the same as accuracy.
 - [ ] D. Calibration means that among people given score p, about a fraction p have the outcome.
@@ -254,7 +254,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 **Key:** A=T B=F C=F D=T E=T  |  `MA-jargon.65`  |  *Jargon test: bias and fairness*  |  source: Calibration
 
-- A (true): It plots predicted probability against observed frequency.
+- A (true): It averages that gap across bins of predicted probability.
 - B (false): Group-level miscalibration can cancel out in the average.
 - C (false): Calibration compares probabilities to frequencies; accuracy counts correct decisions.
 - D (true): Stated probability matches observed frequency.

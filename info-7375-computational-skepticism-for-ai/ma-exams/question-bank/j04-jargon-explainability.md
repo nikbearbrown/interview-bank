@@ -49,17 +49,17 @@ An analyst reports that ice cream sales is the most important feature for predic
 Four requests are sent to an analyst: why was this one applicant denied; which inputs matter most across the whole portfolio; what does the average effect of income look like across many rows; and does the answer for one applicant match the portfolio ranking. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
 - [ ] A. Asking which inputs matter most across the whole portfolio asks for a global explanation.
-- [ ] B. A single-prediction attribution is a global explanation.
+- [ ] B. A global explanation describes the model's behaviour for one chosen case.
 - [ ] C. A local explanation for one case is guaranteed to match the global ranking of inputs.
 - [ ] D. Asking why one applicant was denied asks for a local explanation.
-- [ ] E. A partial dependence plot averaged over many rows is a local explanation.
+- [ ] E. The average effect of income across many rows is a local explanation.
 
 **Key:** A=T B=F C=F D=T E=F
 
 **Why:**
 
 - A: A global explanation describes behaviour in aggregate.
-- B: An attribution for one prediction is local.
+- B: A global explanation describes behaviour in aggregate; one case is local.
 - C: Local and global explanations can disagree, since one case need not resemble the average.
 - D: A local explanation covers a single prediction.
 - E: Averaging over many rows gives a global view of an input's effect.
@@ -109,28 +109,6 @@ An analyst fits a depth-3 decision tree to imitate a black-box model and reads t
 - E: To explain the black box the surrogate is trained on the black box's own predictions.
 
 **Source:** Surrogate model
-
-## MA-jargon.46
-
-A heat map highlights regions of a chest X-ray that drove a classifier's output. Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. A saliency map is a counterfactual explanation.
-- [ ] B. A highlighted region shows where the disease is located in the patient.
-- [ ] C. An attribution method assigns each input feature a share of a prediction.
-- [ ] D. Shapley values are one kind of attribution method.
-- [ ] E. A saliency map shows which input regions most affect the model's output score.
-
-**Key:** A=F B=F C=T D=T E=T
-
-**Why:**
-
-- A: A counterfactual describes an altered input that flips the outcome; a saliency map scores existing inputs.
-- B: The map describes the model's reliance, not the patient's biology.
-- C: Attribution divides a prediction among inputs.
-- D: Shapley values attribute a prediction to features using a game-theoretic definition.
-- E: Saliency is a sensitivity of the output to the input.
-
-**Source:** Saliency and attribution
 
 ## MA-jargon.47
 
@@ -202,7 +180,7 @@ A model trained on hospital records predicts lower pneumonia mortality for patie
 
 A language model writes step-by-step reasoning before giving an answer, and a user treats that reasoning as the explanation of the answer. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. A chain-of-thought is a different thing from an attribution over the input features.
+- [ ] A. A chain-of-thought is a different thing from a score of how much each input feature mattered.
 - [ ] B. A model's after-the-fact account of why it answered is a post-hoc rationale that may not reflect the computation.
 - [ ] C. One faithfulness test is to add a hint to the input and check whether the answer changes while the reasoning does not mention the hint.
 - [ ] D. A plausible chain-of-thought is evidence that it is faithful.
@@ -219,28 +197,6 @@ A language model writes step-by-step reasoning before giving an answer, and a us
 - E: The text is an output and may not reflect the process that produced the answer.
 
 **Source:** Chain-of-thought as explanation
-
-## MA-jargon.51
-
-An analyst lists four explanation tools: LIME, SHAP, permutation importance and a partial dependence plot, and asks which is which. Check each statement that is true. Each statement is worth 1 point (5 points total).
-
-- [ ] A. SHAP assigns attributions based on Shapley values.
-- [ ] B. A partial dependence plot is a local explanation of one prediction.
-- [ ] C. Permutation importance measures how much performance drops when one feature is shuffled.
-- [ ] D. LIME fits a local surrogate on perturbed points near one input.
-- [ ] E. Integrated gradients is a global surrogate model.
-
-**Key:** A=T B=F C=T D=T E=F
-
-**Why:**
-
-- A: SHAP is the Shapley value attribution method.
-- B: It averages over many rows to show an input's average effect, a global view.
-- C: It is a global importance measure based on shuffling.
-- D: LIME is a local surrogate method.
-- E: Integrated gradients is an attribution method that accumulates gradients along a path from a baseline.
-
-**Source:** Named explanation methods
 
 ## MA-jargon.52
 

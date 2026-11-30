@@ -30,7 +30,7 @@
 - [ ] B. Use the word accuracy for the share of predictions that are correct.
 - [ ] C. Report AUC to show the scores are calibrated.
 - [ ] D. Call the bootstrap interval for accuracy a posterior.
-- [ ] E. Report calibration of the predicted probabilities with a reliability diagram.
+- [ ] E. Report calibration of the predicted probabilities: among cases scored 70%, the share that turn out positive.
 
 **4.** Fraud rises from 1% to 3% of transactions, and fraudulent transactions look the same as before. Check each statement that is true.  *(5 points)*
 
@@ -139,10 +139,10 @@
 **17.** Four requests are sent to an analyst: why was this one applicant denied; which inputs matter most across the whole portfolio; what does the average effect of income look like across many rows; and does the answer for one applicant match the portfolio ranking. Check each statement that is true.  *(5 points)*
 
 - [ ] A. Asking which inputs matter most across the whole portfolio asks for a global explanation.
-- [ ] B. A single-prediction attribution is a global explanation.
+- [ ] B. A global explanation describes the model's behaviour for one chosen case.
 - [ ] C. A local explanation for one case is guaranteed to match the global ranking of inputs.
 - [ ] D. Asking why one applicant was denied asks for a local explanation.
-- [ ] E. A partial dependence plot averaged over many rows is a local explanation.
+- [ ] E. The average effect of income across many rows is a local explanation.
 
 **18.** A company randomly sends half of its customers a reminder email about renewing and sends nothing to the others. To measure the effect of the email it looks only at customers who opened the email and compares their renewal rate with that of customers who were sent nothing. The email group renewed more. The company concludes that the email raises renewals. Check each statement that describes a possible problem for the conclusion.  *(5 points)*
 

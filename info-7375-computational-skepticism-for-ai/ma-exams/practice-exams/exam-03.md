@@ -56,13 +56,13 @@
 - [ ] D. A feature derived from the label is a source of leakage.
 - [ ] E. Leakage describes a model that memorises noise in the training data.
 
-**7.** A colleague says: "SHAP is the unique attribution method with efficiency, symmetry, dummy and additivity, so it is the correct way to explain a model." Check each statement that is true.  *(5 points)*
+**7.** A reviewer notes that the words interpretability, explanation and transparency are used loosely in a vendor document. Check each statement that is true.  *(5 points)*
 
-- [ ] A. For a fixed value function, the Shapley value is the unique allocation satisfying efficiency, symmetry, dummy and additivity.
-- [ ] B. Satisfying the properties makes sampling estimates of Shapley values free of estimation error.
-- [ ] C. The value function, meaning how a subset of inputs is valued, is a different choice from the allocation rule.
-- [ ] D. The four properties also fix the value function, so the choice between marginal and conditional valuation is already settled.
-- [ ] E. The properties show that the attribution answers the question a given user wants answered.
+- [ ] A. Transparency means a method produces a reason for each prediction.
+- [ ] B. Publishing the weights makes a model interpretable.
+- [ ] C. An explanation is a property of the model's architecture, such as being linear.
+- [ ] D. Interpretability is a property of the model: how readily a person can understand how it maps inputs to outputs.
+- [ ] E. An explanation is a description of a model or a prediction, produced by a method for a particular purpose.
 
 **8.** A model answers each of 20 test prompts correctly with probability 0.8, independently, and the number correct is modeled as binomial. Which statements are correct? Check each statement that is true.  *(5 points)*
 
@@ -72,13 +72,13 @@
 - [ ] D. A binomial count is the number of successes in a fixed number of independent trials that share one success probability.
 - [ ] E. Overdispersion and underdispersion both describe the sample mean differing from the population mean.
 
-**9.** A heat map highlights regions of a chest X-ray that drove a classifier's output. Check each statement that is true.  *(5 points)*
+**9.** Clinicians rate heat maps from two explanation methods for whether the highlighted regions make clinical sense, and one method scores much higher. Check each statement that is true.  *(5 points)*
 
-- [ ] A. A saliency map is a counterfactual explanation.
-- [ ] B. A highlighted region shows where the disease is located in the patient.
-- [ ] C. An attribution method assigns each input feature a share of a prediction.
-- [ ] D. Shapley values are one kind of attribution method.
-- [ ] E. A saliency map shows which input regions most affect the model's output score.
+- [ ] A. A highly plausible explanation is therefore a highly faithful one.
+- [ ] B. Faithfulness means the explanation reflects what the model actually computes.
+- [ ] C. Tuning an explanation generator to maximize human ratings can raise plausibility while lowering faithfulness.
+- [ ] D. Plausibility means the explanation reproduces the model's output on perturbed inputs.
+- [ ] E. Faithfulness is measured by asking users to rate how convincing the explanation is.
 
 **10.** A prompt says: "make the model robust against attacks and against new data." Check each statement that is true.  *(5 points)*
 

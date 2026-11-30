@@ -4,6 +4,8 @@ Updated 2026-11-06. The whole pool is now a **jargon vocabulary test, multiple-a
 
 The markdown files are the source; `json/multiple-answer.json` is generated from them and includes the answers. [GLOSSARY-jargon-midterm.md](GLOSSARY-jargon-midterm.md) lists every tested term with a one-line definition.
 
+**2026-11-30: cut to the exam scope.** 35 questions on topics Professor Bear ruled off the exam were moved out of `multiple-answer/` into [`not-on-exam/`](not-on-exam/README.md): how attribution methods work (19), attack classes and defences (10), causal graphs (3), Cohen's kappa (2) and the reliability diagram (1). Six statements in the jargon sets that named a reliability diagram or an attribution method were reworded with the same answer. The total is now 445.
+
 Three sets (55 questions) were added to the old pool on GitHub while this conversion was under way; they are kept as written and still need converting to the jargon style.
 
 Scope: foundations plus chapters 1 to 7. Chapters 8 to 13 are not in the pool yet; add them as `ch08-...` files and the scripts pick them up.
@@ -12,22 +14,22 @@ Scope: foundations plus chapters 1 to 7. Chapters 8 to 13 are not in the pool ye
 |---|---|---:|
 | `00-foundations.md` | Foundations (probability and statistics) | 39 |
 | `ch01-the-skeptics-toolkit.md` | Ch 1 The skeptic's toolkit | 38 |
-| `ch02-probability-uncertainty-and-confidence.md` | Ch 2 Probability, uncertainty and confidence | 42 |
-| `ch03-data-validation-and-provenance.md` | Ch 3 Data validation and provenance | 46 |
-| `ch04-robustness-and-distribution-shift.md` | Ch 4 Robustness and distribution shift | 48 |
-| `ch05-model-explainability.md` | Ch 5 Model explainability | 41 |
-| `ch06-bias-in-the-pipeline.md` | Ch 6 Bias in the pipeline | 58 |
-| `ch07-fairness-metrics.md` | Ch 7 Fairness metrics | 37 |
+| `ch02-probability-uncertainty-and-confidence.md` | Ch 2 Probability, uncertainty and confidence | 41 |
+| `ch03-data-validation-and-provenance.md` | Ch 3 Data validation and provenance | 44 |
+| `ch04-robustness-and-distribution-shift.md` | Ch 4 Robustness and distribution shift | 38 |
+| `ch05-model-explainability.md` | Ch 5 Model explainability | 24 |
+| `ch06-bias-in-the-pipeline.md` | Ch 6 Bias in the pipeline | 56 |
+| `ch07-fairness-metrics.md` | Ch 7 Fairness metrics | 36 |
 | `j01-jargon-probability-and-confidence.md` | Jargon test: probability and confidence | 12 |
 | `j02-jargon-data-validation-and-provenance.md` | Jargon test: data validation and provenance | 12 |
 | `j03-jargon-robustness-and-shift.md` | Jargon test: robustness and distribution shift | 12 |
-| `j04-jargon-explainability.md` | Jargon test: explainability | 12 |
+| `j04-jargon-explainability.md` | Jargon test: explainability | 10 |
 | `j05-jargon-bias-and-fairness.md` | Jargon test: bias and fairness | 14 |
 | `j06-jargon-wrong-word-right-word.md` | Jargon test: wrong word, right word | 14 |
 | `ch03-experiment-assumptions.md` | Ch 3 Experiment assumptions (added 2026-11-07, original wording, not yet converted) | 20 |
 | `ch06-confounders.md` | Ch 6 Confounders (added 2026-11-07, original wording, not yet converted) | 20 |
 | `ch06-observational-data-and-controls.md` | Ch 6 Observational data and controls (added 2026-11-07, original wording, not yet converted) | 15 |
-| | **Total** | **480** |
+| | **Total** | **445** |
 
 Conversion: all 269 old multiple-answer questions were reworded (none dropped; calculation-only items were reworked into questions about the terms), 156 questions are new (from the 127 old essay prompts and the `j01` to `j06` sets).
 

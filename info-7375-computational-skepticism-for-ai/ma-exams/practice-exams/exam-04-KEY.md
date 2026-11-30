@@ -182,7 +182,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 **12.** A model says it is 90% confident on a set of cases and is right on 65% of them. Check each statement that is true.  *(5 points)*
 
-- [ ] A. A reliability diagram shows the gap between confidence and observed frequency.
+- [ ] A. A gap between stated confidence and observed accuracy is a calibration error.
 - [ ] B. Overconfidence means stated confidence exceeds observed accuracy.
 - [ ] C. Raising AUC repairs overconfidence.
 - [ ] D. The model is underconfident.
@@ -190,7 +190,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 **Key:** A=T B=T C=F D=F E=F  |  `MA-jargon.10`  |  *Jargon test: probability and confidence*  |  source: Overconfidence
 
-- A (true): It plots observed accuracy against stated confidence in bins.
+- A (true): Calibration compares stated confidence with how often the model is right.
 - B (true): The model claims more certainty than it earns.
 - C (false): AUC measures discrimination and does not fix the calibration gap.
 - D (false): Underconfidence is the opposite gap.
@@ -294,7 +294,7 @@ Total 100 points. Statement key: T = true (check it), F = false (leave it blank)
 
 **19.** A language model writes step-by-step reasoning before giving an answer, and a user treats that reasoning as the explanation of the answer. Check each statement that is true.  *(5 points)*
 
-- [ ] A. A chain-of-thought is a different thing from an attribution over the input features.
+- [ ] A. A chain-of-thought is a different thing from a score of how much each input feature mattered.
 - [ ] B. A model's after-the-fact account of why it answered is a post-hoc rationale that may not reflect the computation.
 - [ ] C. One faithfulness test is to add a hint to the input and check whether the answer changes while the reasoning does not mention the hint.
 - [ ] D. A plausible chain-of-thought is evidence that it is faithful.

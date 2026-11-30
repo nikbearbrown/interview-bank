@@ -202,7 +202,7 @@ A dashboard shows "churn will be 12%" with no range, and a reviewer asks for an 
 
 A model says it is 90% confident on a set of cases and is right on 65% of them. Check each statement that is true. Each statement is worth 1 point (5 points total).
 
-- [ ] A. A reliability diagram shows the gap between confidence and observed frequency.
+- [ ] A. A gap between stated confidence and observed accuracy is a calibration error.
 - [ ] B. Overconfidence means stated confidence exceeds observed accuracy.
 - [ ] C. Raising AUC repairs overconfidence.
 - [ ] D. The model is underconfident.
@@ -212,7 +212,7 @@ A model says it is 90% confident on a set of cases and is right on 65% of them. 
 
 **Why:**
 
-- A: It plots observed accuracy against stated confidence in bins.
+- A: Calibration compares stated confidence with how often the model is right.
 - B: The model claims more certainty than it earns.
 - C: AUC measures discrimination and does not fix the calibration gap.
 - D: Underconfidence is the opposite gap.
@@ -250,7 +250,7 @@ An analyst prompts: "Tell me how accurate and how confident the model's 70% scor
 - [ ] B. Use the word accuracy for the share of predictions that are correct.
 - [ ] C. Report AUC to show the scores are calibrated.
 - [ ] D. Call the bootstrap interval for accuracy a posterior.
-- [ ] E. Report calibration of the predicted probabilities with a reliability diagram.
+- [ ] E. Report calibration of the predicted probabilities: among cases scored 70%, the share that turn out positive.
 
 **Key:** A=T B=T C=F D=F E=T
 
