@@ -6,7 +6,7 @@ What is on the exam: see the course's [exam page](https://github.com/nikbearbrow
 
 ## Executive summary
 
-**What this is.** One quick sheet of what you need to know for the midterm, in plain words. Each item says what to know, and where to go if you do not know it yet.
+**What this is.** One quick sheet of what you need to know for the exam, in plain words. Each item says what to know, and where to go if you do not know it yet.
 
 **How to use it.** Read the "ten-second version" first. For any line you cannot say in your own words, follow its **Go to**. **Practice** lines point to the practice questions in this repository.
 
